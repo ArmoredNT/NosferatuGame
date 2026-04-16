@@ -1,0 +1,125 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Inventory : MonoBehaviour
+{
+    public Weapon ActiveWeapon; 
+    public Consumable ActiveConsumable;
+    [SerializeField] List<Weapon> _weapons;
+    [SerializeField] List<Consumable> _consumable;
+
+    [SerializeField] private Transform _hand;
+    
+    public void AddWeapon(Weapon item)
+    {
+        if (_weapons.Count > 0) 
+            ActiveWeapon.gameObject.SetActive(false);
+        _weapons.Add(item);
+        ActiveWeapon = item;
+        ActiveWeapon.gameObject.SetActive(true);
+        ActiveWeapon.Equip();
+        ActiveWeapon.transform.position = _hand.transform.position;
+        ActiveWeapon.transform.rotation = _hand.transform.rotation;
+        ActiveWeapon.transform.SetParent(_hand);
+    }
+    
+    public void AddItem(Consumable item)
+    {
+        _consumable.Add(item);
+        ActiveConsumable = item;
+        ActiveConsumable.gameObject.SetActive(true);
+    }
+
+    public void UseActiveWeapon()
+    {
+        if (ActiveWeapon)
+            ActiveWeapon.Attack();
+    }
+
+    public void ReloadActiveWeapons()
+    {
+        if (ActiveWeapon)
+            ActiveWeapon.ReloadGun();
+    }
+    
+    public void NextWeapon()
+    {
+        ActiveWeapon.gameObject.SetActive(false);
+        ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) + 1) % _weapons.Count];
+        ActiveWeapon.gameObject.SetActive(true);
+        ActiveWeapon.Equip();
+        
+    }
+
+    public void LastWeapons()
+    {
+        ActiveWeapon.gameObject.SetActive(false);
+        ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) - 1) % _weapons.Count];
+        ActiveWeapon.gameObject.SetActive(true);
+        ActiveWeapon.Equip();
+    }
+
+    public void SetWeapon(int i)
+    {
+        ActiveWeapon.gameObject.SetActive(false);
+        ActiveWeapon = _weapons[i % (_weapons.Count - 1)];
+        ActiveWeapon.gameObject.SetActive(true);
+        ActiveWeapon.Equip();
+    }
+    
+    public void OnChangeWeapon(InputAction.CallbackContext context)
+    {
+        float scroll = context.ReadValue<float>();
+
+        if (scroll > 0f)
+        {
+            NextWeapon();
+            ActiveWeapon.Equip();
+        }
+        else if (scroll < 0f)
+        {
+            LastWeapons();
+            ActiveWeapon.Equip();
+        }
+    }
+
+    public void RemoveWeapon(Weapon item)
+    {
+        _weapons.Remove(item);
+    }
+    
+    public void UseActiveItem()
+    {
+        if (ActiveConsumable)
+            ActiveConsumable.Activate();
+    }
+    
+    public void NextItem()
+    {
+        ActiveConsumable.gameObject.SetActive(false);
+        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) + 1) % _consumable.Count];
+        ActiveConsumable.gameObject.SetActive(true);
+        
+    }
+
+    public void LastItem()
+    {
+        ActiveConsumable.gameObject.SetActive(false);
+        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) - 1) % _consumable.Count];
+        ActiveConsumable.gameObject.SetActive(true);
+    }
+
+    public void SetItem(int i)
+    {
+        ActiveConsumable.gameObject.SetActive(false);
+        ActiveConsumable = _consumable[i % (_consumable.Count - 1)];
+        ActiveConsumable.gameObject.SetActive(true);
+    }
+
+    public void RemoveItem(Consumable item)
+    {
+        _consumable.Remove(item);
+    }
+}

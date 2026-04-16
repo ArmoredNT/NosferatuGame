@@ -1,0 +1,69 @@
+using UnityEngine;
+
+public class Player : MonoBehaviour, IDamagable
+{
+    [SerializeField] private int maxHealth = 100;
+    private int currentHealth;
+    
+    Inventory inventory;
+    Interaction interaction;
+    
+    private ActionMap input;
+
+    private void Awake()
+    {
+        input = new ActionMap();
+    }
+   
+    void Start()
+    {
+        inventory = GetComponent<Inventory>();
+        interaction = GetComponent<Interaction>();
+        
+        currentHealth = maxHealth;
+    }
+
+    void Update()
+    {
+        
+    }
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        if (currentHealth <= 0) Die();
+    }
+
+    public void Die()
+    {
+        throw new System.NotImplementedException();
+    }
+    
+    private void OnEnable()
+    {
+        input.Enable();
+        
+        input.Player.UseWeapon.performed += ctx => inventory.UseActiveWeapon();
+        input.Player.UseItem.performed += ctx => inventory.UseActiveItem();
+        input.Player.Reload.performed += ctx => inventory.ReloadActiveWeapons();
+        input.Player.ChangeConsumable.performed += ctx => inventory.NextItem();
+        input.Player.ChangeWeaponButton.performed += ctx => inventory.NextWeapon();
+        input.Player.ChangeWeapon.performed += ctx => inventory.OnChangeWeapon(ctx);
+        
+        input.Player.Interact.performed += ctx => interaction.InteractWith();
+    }
+
+    private void OnDisable()
+    {
+        input.Player.UseWeapon.performed -= ctx => inventory.UseActiveWeapon();
+        input.Player.UseItem.performed -= ctx => inventory.UseActiveItem();
+        input.Player.Reload.performed -= ctx => inventory.ReloadActiveWeapons();
+        input.Player.ChangeConsumable.performed -= ctx => inventory.NextItem();
+        input.Player.ChangeWeaponButton.performed -= ctx => inventory.NextWeapon();
+        input.Player.ChangeWeapon.performed -= ctx => inventory.OnChangeWeapon(ctx);
+        
+        input.Player.Interact.performed -= ctx => interaction.InteractWith();
+        
+        input.Disable();
+    }
+}
