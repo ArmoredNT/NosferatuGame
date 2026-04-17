@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyTest : Enemy
+public class EnemyTest : EnemyBase
 {
-    
+   
 }
