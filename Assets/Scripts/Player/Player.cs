@@ -3,7 +3,7 @@ using UnityEngine;
 public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private int maxHealth = 100;
-    private int currentHealth;
+    [SerializeField] private int currentHealth;
     
     Inventory inventory;
     Interaction interaction;
@@ -38,7 +38,7 @@ public class Player : MonoBehaviour, IDamagable
 
     public void Die()
     {
-        throw new System.NotImplementedException();
+        Time.timeScale = 0;
     }
     
     private void OnEnable()

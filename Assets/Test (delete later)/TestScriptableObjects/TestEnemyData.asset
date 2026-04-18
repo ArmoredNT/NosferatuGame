@@ -20,7 +20,7 @@ MonoBehaviour:
   aggroRange: 30
   attackRange: 1.8
   stopDistance: 1.2
-  preferredRange: 2.09
+  preferredRange: 1
   slotRadius: 3
   attackCooldown: 1.2
   windupTime: 0.25

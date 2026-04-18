@@ -209,9 +209,11 @@ public class EnemyBase : MonoBehaviour, IDamagable
         }
     }
 
-    public void TakeDamage(int amount)
+
+    public void TakeDamage(int damage)
     {
-        currentHealth -= amount;
+        print("Taking damage");
+        currentHealth -= damage;
         if (currentHealth <= 0f)
             Die();
     }
