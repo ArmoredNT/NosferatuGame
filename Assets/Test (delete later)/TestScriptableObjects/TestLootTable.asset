@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   entries:
   - item: {fileID: 11400000, guid: 33f08c58f556cf14389e1e5de010b088, type: 2}
-    dropChance: 100
+    dropChance: 11.3
     minAmount: 1
     maxAmount: 1
