@@ -23,7 +23,7 @@ public class ShotgunTest : RangedWeapon
             StartCoroutine(CoolDown());
             Shoot();
         }
-        else if (_currentAmmo <= 0 && !_isReloading)
+        if (_currentAmmo <= 0 && !_isReloading)
         {
             ReloadGun();
         }
@@ -36,6 +36,7 @@ public class ShotgunTest : RangedWeapon
 
     void Shoot()
     {
+        CameraFollow.Instance.Shake(0.1f, 10f);
         Transform shotTransform = firePoint != null ? firePoint : transform;
         Vector3 origin = shotTransform.position;
         LayerMask hitMask = obstacleLayers | targetLayers;

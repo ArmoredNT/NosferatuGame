@@ -131,8 +131,8 @@ public sealed class Interaction : MonoBehaviour
     {
         IInteractables target = PickTarget();
 
-        if (_currents.Contains(target)) _currents.Remove(target);
-        if (_previous.Contains(target)) _previous.Remove(target);
+        //if (_currents.Contains(target)) _currents.Remove(target);
+        //if (_previous.Contains(target)) _previous.Remove(target);
         target?.Interact(gameObject);
     }
     private void OnDrawGizmosSelected()
