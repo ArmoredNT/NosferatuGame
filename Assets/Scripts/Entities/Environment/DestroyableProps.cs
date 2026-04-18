@@ -45,7 +45,8 @@ public class DestroyableProps : MonoBehaviour, IDamagable
 
     public void Die()
     {
-        this.gameObject.SetActive(false);
-        destroyablePrefabs[current].gameObject.SetActive(false);
+        this.enabled = false;
+        //this.gameObject.SetActive(false);
+        //destroyablePrefabs[current].gameObject.SetActive(false);
     }
 }
