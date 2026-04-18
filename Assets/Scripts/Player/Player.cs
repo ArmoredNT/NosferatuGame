@@ -8,6 +8,7 @@ public class Player : MonoBehaviour, IDamagable
     Inventory inventory;
     Interaction interaction;
     Movement movement;
+    CameraFollow cameraFollow;
     
     private ActionMap input;
 

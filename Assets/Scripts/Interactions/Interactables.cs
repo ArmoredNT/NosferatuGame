@@ -13,12 +13,14 @@ public abstract class Interactables : MonoBehaviour, IInteractables
 
     public void EnableInteractText()
     {
-        interactText.enabled = true;
+        if (interactText != null)
+            interactText.enabled = true;
     }
     
     public void DisableInteractText()
     {
-        interactText.enabled = false;
+        if (interactText != null)
+            interactText.enabled = false;
     }
 
     public abstract void Interact(GameObject origin);
