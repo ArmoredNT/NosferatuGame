@@ -22,6 +22,7 @@ public class ShotgunTest : RangedWeapon
             _currentAmmo--;
             StartCoroutine(CoolDown());
             Shoot();
+            base.Attack();
         }
         if (_currentAmmo <= 0 && !_isReloading)
         {

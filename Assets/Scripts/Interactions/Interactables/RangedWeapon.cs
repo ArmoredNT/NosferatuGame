@@ -1,8 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class RangedWeapon : Weapon
 {
+    [SerializeField] List<ParticleSystem> particles;
     [SerializeField] protected int maxAmmo;
     [SerializeField] float reloadTime;
     
@@ -19,7 +21,10 @@ public abstract class RangedWeapon : Weapon
 
     public override void Attack()
     {
-        
+        foreach (var p in particles)
+        {
+            p.Play();
+        }
     }
     
     protected IEnumerator Reload()
