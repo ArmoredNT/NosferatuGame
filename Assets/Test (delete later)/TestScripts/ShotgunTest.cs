@@ -53,7 +53,7 @@ public class ShotgunTest : RangedWeapon
 
                 if ((targetLayers.value & hitLayerBit) != 0)
                 {
-                    Transform root = hit.collider.transform.root;
+                    Transform root = hit.collider.transform;
 
                     if (root.TryGetComponent<IDamagable>(out IDamagable damageable))
                     {

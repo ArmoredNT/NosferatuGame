@@ -317,7 +317,7 @@ MonoBehaviour:
     m_Bits: 1
   targetLayers:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 640
   firePoint: {fileID: 5319472190367978110}
   drawDebug: 1
   debugDrawTime: 0.1
