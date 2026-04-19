@@ -15,6 +15,8 @@ public class ShotgunTest : RangedWeapon
     
     [SerializeField] private bool drawDebug = true;
     [SerializeField] private float debugDrawTime = 1f;
+    
+    AmmoUI ammoUI;
     public override void Attack()
     {
         if (_currentAmmo > 0 && _canAttack && !_isReloading)
@@ -23,16 +25,20 @@ public class ShotgunTest : RangedWeapon
             StartCoroutine(CoolDown());
             Shoot();
             base.Attack();
+            ammoUI?.SubtractAmmo(1);
         }
         if (_currentAmmo <= 0 && !_isReloading)
         {
             ReloadGun();
+            ammoUI?.ReloadAmmo();
         }
     }
 
-    public override void Equip()
+    public override void Equip(AmmoUI ammoUI)
     {
         _isReloading = false;
+        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, maxAmmo);
+        this.ammoUI = ammoUI;
     }
 
     void Shoot()

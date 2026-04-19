@@ -9,6 +9,7 @@ public class Inventory : MonoBehaviour
     public Consumable ActiveConsumable;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
+    [SerializeField] private AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
     
@@ -19,7 +20,7 @@ public class Inventory : MonoBehaviour
         _weapons.Add(item);
         ActiveWeapon = item;
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip();
+        ActiveWeapon.Equip(ammoUI);
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;
         ActiveWeapon.transform.SetParent(_hand);
@@ -49,7 +50,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) + 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip();
+        ActiveWeapon.Equip(ammoUI);
         
     }
 
@@ -58,7 +59,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) - 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip();
+        ActiveWeapon.Equip(ammoUI);
     }
 
     public void SetWeapon(int i)
@@ -66,7 +67,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[i % (_weapons.Count - 1)];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip();
+        ActiveWeapon.Equip(ammoUI);
     }
     
     public void OnChangeWeapon(InputAction.CallbackContext context)
@@ -76,12 +77,12 @@ public class Inventory : MonoBehaviour
         if (scroll > 0f)
         {
             NextWeapon();
-            ActiveWeapon.Equip();
+            ActiveWeapon.Equip(ammoUI);
         }
         else if (scroll < 0f)
         {
             LastWeapons();
-            ActiveWeapon.Equip();
+            ActiveWeapon.Equip(ammoUI);
         }
     }
 

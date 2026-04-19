@@ -3,6 +3,8 @@ using UnityEngine;
 
 public abstract class Weapon : Interactables
 {
+    public Texture ammoIcon;
+    public Texture emptyAmmoIcon;
     [SerializeField] protected int damage;
     [SerializeField] float timeBetweenAttacks;
     WaitForSeconds _wait;
@@ -37,5 +39,5 @@ public abstract class Weapon : Interactables
     
     public abstract void Attack();
     
-    public abstract void Equip();
+    public abstract void Equip(AmmoUI ammoUI);
 }

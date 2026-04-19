@@ -32,6 +32,7 @@ public class Player : MonoBehaviour, IDamagable
 
     public void TakeDamage(int damage)
     {
+        CameraFollow.Instance.Shake(0.4f, damage * 4);
         currentHealth -= damage;
         if (currentHealth <= 0) Die();
     }

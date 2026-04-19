@@ -40,6 +40,9 @@ public abstract class RangedWeapon : Weapon
         if (!_isReloading) 
             StartCoroutine(Reload());
     }
-    
-    
+
+    public int GetMaxAmmo()
+    {
+        return maxAmmo;
+    }
 }
