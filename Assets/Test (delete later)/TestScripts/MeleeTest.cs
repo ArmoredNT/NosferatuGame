@@ -76,9 +76,9 @@ public class MeleeTest : MeleeWeapon
         }
     }
 
-    public override void Equip()
+    public override void Equip(AmmoUI ammoUI)
     {
-        
+        throw new System.NotImplementedException();
     }
 
     public int HitCount => hitCount;
