@@ -11,10 +11,16 @@ public class HealthBar : MonoBehaviour
     private RectTransform rectTransform;
     private Vector2 startPoint;
 
+    private float startSpot = 5;
+    float endSpot = -55;
+    float currentSpot;
+
     void Start()
     {
         rectTransform = healthBar.rectTransform;
         startPoint = rectTransform.anchoredPosition;
+
+        startSpot = currentSpot;
     }
 
     void Update()
@@ -29,5 +35,10 @@ public class HealthBar : MonoBehaviour
         }
 
         rectTransform.anchoredPosition = currentPos;
+    }
+
+    public void ChangeHealth(float value)
+    {
+        
     }
 }

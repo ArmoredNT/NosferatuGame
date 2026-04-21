@@ -78,7 +78,7 @@ public class MeleeTest : MeleeWeapon
 
     public override void Equip()
     {
-        throw new System.NotImplementedException();
+        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, 1);
     }
 
     public int HitCount => hitCount;

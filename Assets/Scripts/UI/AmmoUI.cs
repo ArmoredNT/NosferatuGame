@@ -16,6 +16,8 @@ public class AmmoUI : MonoBehaviour
     [SerializeField] private GameObject fullAmmoParent;
     [SerializeField] private GameObject ammoPrefab;
     
+    [SerializeField] private Image weaponImage;
+    
     [SerializeField] private Vector3 UIGap;
     
     private Sprite emptyAmmoTexture;
@@ -50,6 +52,7 @@ public class AmmoUI : MonoBehaviour
 
             empty.enabled = false;
             full.enabled = false;
+            weaponImage.enabled = false;
             
             emptyAmmoImages.Add(empty);
             ammoImages.Add(full);
@@ -63,8 +66,11 @@ public class AmmoUI : MonoBehaviour
         maxAmmo = ammo;
         currentAmmo = ammo;
 
+        weaponImage.sprite = weapon;
         empty.sprite = emptyAmmo;
         full.sprite = fullAmmo;
+        
+        weaponImage.enabled = true;
 
         foreach (var v in ammoImages)
         {
