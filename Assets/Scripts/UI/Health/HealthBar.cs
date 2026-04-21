@@ -7,12 +7,14 @@ public class HealthBar : MonoBehaviour
 
     [SerializeField] private float loopPoint;
     [SerializeField] private float loopSpeedPoint;
+    
+    [SerializeField] private float travelDistance;
 
     private RectTransform rectTransform;
     private Vector2 startPoint;
 
-    private float startSpot = 5;
-    float endSpot = -55;
+    
+    
     float currentSpot;
 
     void Start()
@@ -20,7 +22,7 @@ public class HealthBar : MonoBehaviour
         rectTransform = healthBar.rectTransform;
         startPoint = rectTransform.anchoredPosition;
 
-        startSpot = currentSpot;
+        //startSpot = currentSpot;
     }
 
     void Update()
@@ -39,6 +41,8 @@ public class HealthBar : MonoBehaviour
 
     public void ChangeHealth(float value)
     {
+        float l = Mathf.Lerp(travelDistance, 0, value);
         
+        rectTransform.anchoredPosition = new Vector2(rectTransform.anchoredPosition.x, startPoint.y - l);
     }
 }

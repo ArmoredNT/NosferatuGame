@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class Player : MonoBehaviour, IDamagable
 {
-    [SerializeField] private int maxHealth = 100;
-    [SerializeField] private int currentHealth;
+    [SerializeField] private float maxHealth = 100;
+    [SerializeField] private float currentHealth;
+    [SerializeField] private HealthBar health;
     
     Inventory inventory;
     Interaction interaction;
@@ -34,6 +35,8 @@ public class Player : MonoBehaviour, IDamagable
     {
         CameraFollow.Instance.Shake(0.4f, damage * 4);
         currentHealth -= damage;
+        float percent = currentHealth / maxHealth;
+        health.ChangeHealth(percent);
         if (currentHealth <= 0) Die();
     }
 

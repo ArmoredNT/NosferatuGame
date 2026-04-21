@@ -9,7 +9,7 @@ public class Inventory : MonoBehaviour
     public Consumable ActiveConsumable;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
-    [SerializeField] private AmmoUI ammoUI;
+    [SerializeField] public AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
     

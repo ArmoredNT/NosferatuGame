@@ -818,6 +818,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1180397455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &417298229 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 732307297697607334, guid: 610ae97f7d9e88a4686e27acd6f95e11, type: 3}
+  m_PrefabInstance: {fileID: 1371852473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71b8e93044b5db0409bf7a0cb6f12797, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
 --- !u!1 &424675703
 GameObject:
   m_ObjectHideFlags: 0
@@ -1182,8 +1193,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9050161431125457493, guid: f2dfcca9585e1eb40861a3a76a4b3202, type: 3}
+      propertyPath: targetLayer.m_Bits
+      value: 640
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050161431125457493, guid: f2dfcca9585e1eb40861a3a76a4b3202, type: 3}
       propertyPath: timeBetweenAttacks
       value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050161431125457493, guid: f2dfcca9585e1eb40861a3a76a4b3202, type: 3}
+      propertyPath: blockingLayer.m_Bits
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1200872879783783339, guid: f2dfcca9585e1eb40861a3a76a4b3202, type: 3}
@@ -1490,6 +1509,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 4714515280382779056, guid: 442e5f7c08cf51342b15635bcf678589, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 417298229}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2977,6 +3000,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 732307297697607334, guid: 610ae97f7d9e88a4686e27acd6f95e11, type: 3}
+      propertyPath: travelDistance
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 1967302062926797476, guid: 610ae97f7d9e88a4686e27acd6f95e11, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 1634.03
@@ -3135,7 +3162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8154695953693797723, guid: 610ae97f7d9e88a4686e27acd6f95e11, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 5.28
+      value: 5.24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -3785,6 +3812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   maxHealth: 100
   currentHealth: 0
+  health: {fileID: 0}
 --- !u!224 &1932762265 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6556089556617558156, guid: 610ae97f7d9e88a4686e27acd6f95e11, type: 3}
