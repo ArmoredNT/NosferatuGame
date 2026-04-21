@@ -20,8 +20,8 @@ public class Inventory : MonoBehaviour
         _weapons.Add(item);
         ActiveWeapon = item;
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip();
         ActiveWeapon.SetUIReference(ammoUI);
+        ActiveWeapon.Equip();
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;
         ActiveWeapon.transform.SetParent(_hand);

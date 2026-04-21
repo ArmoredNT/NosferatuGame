@@ -32,6 +32,7 @@ public abstract class RangedWeapon : Weapon
         _isReloading = true;
         yield return _wait;
         _currentAmmo = maxAmmo;
+        ammoUI?.ReloadAmmo();
         _isReloading = false;
     }
 

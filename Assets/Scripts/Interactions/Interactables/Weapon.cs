@@ -3,8 +3,9 @@ using UnityEngine;
 
 public abstract class Weapon : Interactables
 {
-    public Texture ammoIcon;
-    public Texture emptyAmmoIcon;
+    public Sprite ammoIcon;
+    public Sprite emptyAmmoIcon;
+    public Sprite weaponIcon;
     
     [SerializeField] protected int damage;
     [SerializeField] float timeBetweenAttacks;

@@ -29,14 +29,13 @@ public class ShotgunTest : RangedWeapon
         if (_currentAmmo <= 0 && !_isReloading)
         {
             ReloadGun();
-            ammoUI?.ReloadAmmo();
         }
     }
 
     public override void Equip()
     {
         _isReloading = false;
-        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, maxAmmo);
+        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, maxAmmo);
         //this.ammoUI = ammoUI;
     }
 
@@ -74,17 +73,12 @@ public class ShotgunTest : RangedWeapon
                                 lastHitPoint = hit.point
                             };
                         }
-
-                        print("worked");
+                        
                         data.pelletHits++;
                         data.totalDamage += damage;
                         data.lastHitPoint = hit.point;
 
                         hitResults[damageable] = data;
-                    }
-                    else
-                    {
-                        print("no hit");
                     }
 
                     if (drawDebug)

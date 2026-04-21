@@ -10010,6 +10010,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dd5dfbc31db89e4d9e8a0aacbcdbf53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunTest
+  ammoIcon: {fileID: 21300000, guid: b9ce04d6d99b6474db266ecaeb3f8754, type: 3}
+  emptyAmmoIcon: {fileID: 21300000, guid: ffc57e1fec18fcc41bd587663dbe36bd, type: 3}
+  weaponIcon: {fileID: 21300000, guid: b9ce04d6d99b6474db266ecaeb3f8754, type: 3}
   damage: 5
   timeBetweenAttacks: 0.3
   particles:
