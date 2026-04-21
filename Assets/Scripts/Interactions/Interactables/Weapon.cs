@@ -5,12 +5,14 @@ public abstract class Weapon : Interactables
 {
     public Texture ammoIcon;
     public Texture emptyAmmoIcon;
+    
     [SerializeField] protected int damage;
     [SerializeField] float timeBetweenAttacks;
     WaitForSeconds _wait;
 
     protected bool _canAttack = true;
 
+    protected AmmoUI ammoUI;
     new void Start()
     {
         base.Start();
@@ -39,5 +41,10 @@ public abstract class Weapon : Interactables
     
     public abstract void Attack();
     
-    public abstract void Equip(AmmoUI ammoUI);
+    public abstract void Equip();
+
+    public void SetUIReference(AmmoUI ammoUI)
+    {
+        this.ammoUI = ammoUI;
+    }
 }

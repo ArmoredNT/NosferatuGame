@@ -76,7 +76,7 @@ public class MeleeTest : MeleeWeapon
         }
     }
 
-    public override void Equip(AmmoUI ammoUI)
+    public override void Equip()
     {
         throw new System.NotImplementedException();
     }

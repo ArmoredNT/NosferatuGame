@@ -20,7 +20,8 @@ public class Inventory : MonoBehaviour
         _weapons.Add(item);
         ActiveWeapon = item;
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip(ammoUI);
+        ActiveWeapon.Equip();
+        ActiveWeapon.SetUIReference(ammoUI);
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;
         ActiveWeapon.transform.SetParent(_hand);
@@ -50,7 +51,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) + 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip(ammoUI);
+        ActiveWeapon.Equip();
         
     }
 
@@ -59,7 +60,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) - 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip(ammoUI);
+        ActiveWeapon.Equip();
     }
 
     public void SetWeapon(int i)
@@ -67,7 +68,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[i % (_weapons.Count - 1)];
         ActiveWeapon.gameObject.SetActive(true);
-        ActiveWeapon.Equip(ammoUI);
+        ActiveWeapon.Equip();
     }
     
     public void OnChangeWeapon(InputAction.CallbackContext context)
@@ -77,12 +78,12 @@ public class Inventory : MonoBehaviour
         if (scroll > 0f)
         {
             NextWeapon();
-            ActiveWeapon.Equip(ammoUI);
+            ActiveWeapon.Equip();
         }
         else if (scroll < 0f)
         {
             LastWeapons();
-            ActiveWeapon.Equip(ammoUI);
+            ActiveWeapon.Equip();
         }
     }
 
