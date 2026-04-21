@@ -57,6 +57,8 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeapon.performed += ctx => inventory.OnChangeWeapon(ctx);
         
         input.Player.Interact.performed += ctx => interaction.InteractWith();
+
+        input.Player.Menu.performed += ctx => UIManager.Instance.ChangeMenu();
     }
 
     private void OnDisable()
@@ -69,6 +71,8 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeapon.performed -= ctx => inventory.OnChangeWeapon(ctx);
         
         input.Player.Interact.performed -= ctx => interaction.InteractWith();
+        
+        input.Player.Menu.performed += ctx => UIManager.Instance.ChangeMenu();
         
         input.Disable();
     }
