@@ -3,6 +3,13 @@ using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * This may throw bugs when swapping to something like a shovel that does not have ammo
+ * just throw in a check or an infinity sign
+ *
+ * Also a bug may appear if you swap to a weapon without full ammo where the ammo does not uopdate
+ * Let me know 5-second fix just lazy rn
+ */
 public class AmmoUI : MonoBehaviour
 {
     [SerializeField] private GameObject emptyAmmoParent;
