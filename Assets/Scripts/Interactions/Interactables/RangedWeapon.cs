@@ -8,14 +8,14 @@ public abstract class RangedWeapon : Weapon
     [SerializeField] protected int maxAmmo;
     [SerializeField] float reloadTime;
     
-    WaitForSeconds _wait;
+    WaitForSeconds wait;
     protected int _currentAmmo;
     protected bool _isReloading;
     
     new void Start()
     {
         base.Start();
-        _wait = new WaitForSeconds(reloadTime);
+        wait = new WaitForSeconds(reloadTime);
         _currentAmmo = maxAmmo;
     }
 
@@ -31,7 +31,7 @@ public abstract class RangedWeapon : Weapon
     protected IEnumerator Reload()
     {
         _isReloading = true;
-        yield return _wait;
+        yield return wait;
         _currentAmmo = maxAmmo;
         ammoUI?.ReloadAmmo();
         _isReloading = false;

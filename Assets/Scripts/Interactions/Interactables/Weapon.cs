@@ -14,10 +14,10 @@ public abstract class Weapon : Interactables
     protected bool _canAttack = true;
 
     protected AmmoUI ammoUI;
-    new void Start()
+    public override void Start()
     {
-        base.Start();
         _wait = new WaitForSeconds(timeBetweenAttacks);
+        base.Start();
     }
     public override void Interact(GameObject origin)
     {
