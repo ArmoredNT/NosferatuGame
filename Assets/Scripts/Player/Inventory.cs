@@ -25,6 +25,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;
         ActiveWeapon.transform.SetParent(_hand);
+        StatsManager.Instance.weaponsPickedUp += 1;
     }
     
     public void AddItem(Consumable item)
@@ -32,6 +33,7 @@ public class Inventory : MonoBehaviour
         _consumable.Add(item);
         ActiveConsumable = item;
         ActiveConsumable.gameObject.SetActive(true);
+        StatsManager.Instance.consumablesPickedUp += 1;
     }
 
     public void UseActiveWeapon()

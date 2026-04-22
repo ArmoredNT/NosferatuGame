@@ -25,6 +25,7 @@ public class MeleeTest : MeleeWeapon
         if (_canAttack)
         {
             StartCoroutine(CoolDown());
+            base.Attack();
             Vector3 center = transform.position + transform.forward * forwardOffset;
             Quaternion orientation = transform.rotation;
 
