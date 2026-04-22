@@ -56,8 +56,9 @@ public class ShotgunTest : RangedWeapon
                 {
                     Transform root = hit.collider.transform;
 
-                    if (root.TryGetComponent<IDamagable>(out IDamagable damageable))
+                    if (root.TryGetComponent(out IDamagable damageable))
                     {
+                        
                         if (!hitResults.TryGetValue(damageable, out HitData data))
                         {
                             data = new HitData
@@ -69,11 +70,16 @@ public class ShotgunTest : RangedWeapon
                             };
                         }
 
+                        print("worked");
                         data.pelletHits++;
                         data.totalDamage += damage;
                         data.lastHitPoint = hit.point;
 
                         hitResults[damageable] = data;
+                    }
+                    else
+                    {
+                        print("no hit");
                     }
 
                     if (drawDebug)

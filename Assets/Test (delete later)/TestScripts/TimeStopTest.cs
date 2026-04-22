@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TimeStopTest : MonoBehaviour
 {
-    bool pause;
+    bool pause = true;
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
