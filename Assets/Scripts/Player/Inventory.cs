@@ -9,6 +9,7 @@ public class Inventory : MonoBehaviour
     public Consumable ActiveConsumable;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
+    [SerializeField] public AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
     
@@ -19,6 +20,7 @@ public class Inventory : MonoBehaviour
         _weapons.Add(item);
         ActiveWeapon = item;
         ActiveWeapon.gameObject.SetActive(true);
+        ActiveWeapon.SetUIReference(ammoUI);
         ActiveWeapon.Equip();
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;

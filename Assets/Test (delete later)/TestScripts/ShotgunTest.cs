@@ -15,6 +15,7 @@ public class ShotgunTest : RangedWeapon
     
     [SerializeField] private bool drawDebug = true;
     [SerializeField] private float debugDrawTime = 1f;
+   
     public override void Attack()
     {
         if (_currentAmmo > 0 && _canAttack && !_isReloading)
@@ -23,6 +24,7 @@ public class ShotgunTest : RangedWeapon
             StartCoroutine(CoolDown());
             Shoot();
             base.Attack();
+            ammoUI?.SubtractAmmo(1);
         }
         if (_currentAmmo <= 0 && !_isReloading)
         {
@@ -33,6 +35,8 @@ public class ShotgunTest : RangedWeapon
     public override void Equip()
     {
         _isReloading = false;
+        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, maxAmmo);
+        //this.ammoUI = ammoUI;
     }
 
     void Shoot()
@@ -69,17 +73,12 @@ public class ShotgunTest : RangedWeapon
                                 lastHitPoint = hit.point
                             };
                         }
-
-                        print("worked");
+                        
                         data.pelletHits++;
                         data.totalDamage += damage;
                         data.lastHitPoint = hit.point;
 
                         hitResults[damageable] = data;
-                    }
-                    else
-                    {
-                        print("no hit");
                     }
 
                     if (drawDebug)

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 457498878655307505}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.76}
   m_LocalScale: {x: 0.32, y: 0.32, z: 0.32}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -4863,7 +4863,7 @@ Transform:
   m_GameObject: {fileID: 2397257741646726413}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.76000005}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -10010,6 +10010,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dd5dfbc31db89e4d9e8a0aacbcdbf53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunTest
+  ammoIcon: {fileID: 21300000, guid: b9ce04d6d99b6474db266ecaeb3f8754, type: 3}
+  emptyAmmoIcon: {fileID: 21300000, guid: ffc57e1fec18fcc41bd587663dbe36bd, type: 3}
+  weaponIcon: {fileID: 21300000, guid: 46742b3b1e0e4e741a373e51c5dc42d0, type: 3}
   damage: 5
   timeBetweenAttacks: 0.3
   particles:

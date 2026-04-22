@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class Player : MonoBehaviour, IDamagable
 {
-    [SerializeField] private int maxHealth = 100;
-    [SerializeField] private int currentHealth;
+    [SerializeField] private float maxHealth = 100;
+    [SerializeField] private float currentHealth;
+    [SerializeField] private HealthBar health;
     
     Inventory inventory;
     Interaction interaction;
@@ -32,7 +33,10 @@ public class Player : MonoBehaviour, IDamagable
 
     public void TakeDamage(int damage)
     {
+        CameraFollow.Instance.Shake(0.4f, damage * 4);
         currentHealth -= damage;
+        float percent = currentHealth / maxHealth;
+        health.ChangeHealth(percent);
         if (currentHealth <= 0) Die();
     }
 
@@ -53,6 +57,8 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeapon.performed += ctx => inventory.OnChangeWeapon(ctx);
         
         input.Player.Interact.performed += ctx => interaction.InteractWith();
+
+        input.Player.Menu.performed += ctx => UIManager.Instance.ChangeMenu();
     }
 
     private void OnDisable()
@@ -65,6 +71,8 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeapon.performed -= ctx => inventory.OnChangeWeapon(ctx);
         
         input.Player.Interact.performed -= ctx => interaction.InteractWith();
+        
+        input.Player.Menu.performed += ctx => UIManager.Instance.ChangeMenu();
         
         input.Disable();
     }
