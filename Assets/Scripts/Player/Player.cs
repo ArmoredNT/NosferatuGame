@@ -28,13 +28,14 @@ public class Player : MonoBehaviour, IDamagable
 
     void Update()
     {
-        
+        StatsManager.Instance.timeSurvived += Time.deltaTime;
     }
 
     public void TakeDamage(int damage)
     {
         CameraFollow.Instance.Shake(0.4f, damage * 4);
         currentHealth -= damage;
+        StatsManager.Instance.damageTaken += damage;
         float percent = currentHealth / maxHealth;
         health.ChangeHealth(percent);
         if (currentHealth <= 0) Die();

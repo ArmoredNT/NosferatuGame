@@ -3,13 +3,6 @@ using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.UI;
 
-/*
- * This may throw bugs when swapping to something like a shovel that does not have ammo
- * just throw in a check or an infinity sign
- *
- * Also a bug may appear if you swap to a weapon without full ammo where the ammo does not uopdate
- * Let me know 5-second fix just lazy rn
- */
 public class AmmoUI : MonoBehaviour
 {
     [SerializeField] private GameObject emptyAmmoParent;
@@ -59,12 +52,12 @@ public class AmmoUI : MonoBehaviour
         }
         
     }
-    public void ChangeActiveWeapon(Sprite emptyAmmo, Sprite fullAmmo, Sprite weapon, int ammo)
+    public void ChangeActiveWeapon(Sprite emptyAmmo, Sprite fullAmmo, Sprite weapon, int ammo, int _currentAmmo)
     { 
         emptyAmmoTexture = emptyAmmo;
         fullAmmoTexture = fullAmmo;
         maxAmmo = ammo;
-        currentAmmo = ammo;
+        currentAmmo = _currentAmmo;
 
         weaponImage.sprite = weapon;
         empty.sprite = emptyAmmo;
@@ -87,6 +80,11 @@ public class AmmoUI : MonoBehaviour
             emptyAmmoImages[i].sprite = emptyAmmoTexture;
             
             ammoImages[i].enabled = true;
+            //emptyAmmoImages[i].enabled = true;
+        }
+        
+        for (int i = 0; i < _currentAmmo; i++)
+        {
             emptyAmmoImages[i].enabled = true;
         }
     }

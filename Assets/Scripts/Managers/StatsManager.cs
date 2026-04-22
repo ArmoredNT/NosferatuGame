@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StatsManager : MonoBehaviour
+public class StatsManager : Singleton<StatsManager>
 {
     public float damageTaken;
     public float damageDealt;
@@ -13,9 +13,9 @@ public class StatsManager : MonoBehaviour
     public int shotsFired;
     public int weaponsSwung;
     public int consumablesUsed;
+    public int consumablesPickedUp;
     public int weaponsPickedUp;
     
     public float timeSurvived;
-    
-    
+
 }
