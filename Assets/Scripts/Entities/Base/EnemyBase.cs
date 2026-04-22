@@ -213,6 +213,7 @@ public class EnemyBase : MonoBehaviour, IDamagable
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        StatsManager.Instance.damageDealt += damage;
         if (currentHealth <= 0f)
             Die();
     }
@@ -220,6 +221,7 @@ public class EnemyBase : MonoBehaviour, IDamagable
     public void Die()
     {
         DropLoot();
+        StatsManager.Instance.enemiesKilled += 1;
         state = EnemyState.Dead;
         agent.isStopped = true;
         EnemySlotManager.Instance.ReleaseSlot(this);

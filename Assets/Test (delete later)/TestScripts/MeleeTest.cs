@@ -25,6 +25,7 @@ public class MeleeTest : MeleeWeapon
         if (_canAttack)
         {
             StartCoroutine(CoolDown());
+            base.Attack();
             Vector3 center = transform.position + transform.forward * forwardOffset;
             Quaternion orientation = transform.rotation;
 
@@ -78,7 +79,8 @@ public class MeleeTest : MeleeWeapon
 
     public override void Equip()
     {
-        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, 1);
+        ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, 1, 1);
+        _canAttack = true;
     }
 
     public int HitCount => hitCount;
