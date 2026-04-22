@@ -35,6 +35,10 @@ public class ShotgunTest : RangedWeapon
     public override void Equip()
     {
         _isReloading = false;
+        if (_currentAmmo <= 0)
+        {
+            ReloadGun();
+        }
         ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, maxAmmo, _currentAmmo);
         //this.ammoUI = ammoUI;
     }

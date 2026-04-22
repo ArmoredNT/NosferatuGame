@@ -77,7 +77,7 @@ public class AmmoUI : MonoBehaviour
         for (int i = 0; i < ammo; i++)
         {
             ammoImages[i].sprite = fullAmmoTexture;
-            //emptyAmmoImages[i].sprite = emptyAmmoTexture;
+            emptyAmmoImages[i].sprite = emptyAmmoTexture;
             
             ammoImages[i].enabled = true;
             //emptyAmmoImages[i].enabled = true;
@@ -85,10 +85,6 @@ public class AmmoUI : MonoBehaviour
         
         for (int i = 0; i < _currentAmmo; i++)
         {
-            //ammoImages[i].sprite = fullAmmoTexture;
-            emptyAmmoImages[i].sprite = emptyAmmoTexture;
-            
-            //ammoImages[i].enabled = true;
             emptyAmmoImages[i].enabled = true;
         }
     }
