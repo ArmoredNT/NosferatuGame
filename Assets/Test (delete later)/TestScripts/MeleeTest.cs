@@ -80,6 +80,7 @@ public class MeleeTest : MeleeWeapon
     public override void Equip()
     {
         ammoUI.ChangeActiveWeapon(ammoIcon, emptyAmmoIcon, weaponIcon, 1, 1);
+        _canAttack = true;
     }
 
     public int HitCount => hitCount;

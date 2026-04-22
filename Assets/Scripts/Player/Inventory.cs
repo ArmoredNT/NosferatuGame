@@ -38,13 +38,13 @@ public class Inventory : MonoBehaviour
 
     public void UseActiveWeapon()
     {
-        if (ActiveWeapon)
+        if (ActiveWeapon && Time.timeScale > 0f)
             ActiveWeapon.Attack();
     }
 
     public void ReloadActiveWeapons()
     {
-        if (ActiveWeapon)
+        if (ActiveWeapon && Time.timeScale > 0f)
             ActiveWeapon.ReloadGun();
     }
     
@@ -96,7 +96,7 @@ public class Inventory : MonoBehaviour
     
     public void UseActiveItem()
     {
-        if (ActiveConsumable)
+        if (ActiveConsumable && Time.timeScale > 0f)
             ActiveConsumable.Activate();
     }
     
