@@ -15,7 +15,7 @@ public abstract class Throwable : Consumable
     bool isActive = false;
     bool hasExploded = false;
     
-    new void Start()
+    void Start()
     {
         base.Start();
         _wait = new WaitForSeconds(timer);
