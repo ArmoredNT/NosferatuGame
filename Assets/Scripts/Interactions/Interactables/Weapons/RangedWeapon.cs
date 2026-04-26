@@ -12,7 +12,7 @@ public abstract class RangedWeapon : Weapon
     protected int _currentAmmo;
     protected bool _isReloading;
     
-    new void Start()
+    public override void Start()
     {
         base.Start();
         wait = new WaitForSeconds(reloadTime);
