@@ -22,6 +22,7 @@ public class Player : MonoBehaviour, IDamagable
     {
         inventory = GetComponent<Inventory>();
         interaction = GetComponent<Interaction>();
+        inventory._player = this;
         
         currentHealth = maxHealth;
     }
@@ -39,6 +40,15 @@ public class Player : MonoBehaviour, IDamagable
         float percent = currentHealth / maxHealth;
         health.ChangeHealth(percent);
         if (currentHealth <= 0) Die();
+    }
+    
+    public void HealDamage(int damage)
+    {
+        currentHealth += damage;
+        if (currentHealth > maxHealth) currentHealth = maxHealth;
+        //StatsManager.Instance.damageTaken += damage;
+        float percent = currentHealth / maxHealth;
+        health.ChangeHealth(percent);
     }
 
     public void Die()

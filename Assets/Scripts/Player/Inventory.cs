@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,7 @@ public class Inventory : MonoBehaviour
 
     [SerializeField] private Transform _hand;
     
+    public Player _player;
     public void AddWeapon(Weapon item)
     {
         if (_weapons.Count > 0) 
@@ -50,6 +52,7 @@ public class Inventory : MonoBehaviour
     
     public void NextWeapon()
     {
+        if (ActiveWeapon == null) return;
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) + 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
@@ -59,6 +62,7 @@ public class Inventory : MonoBehaviour
 
     public void LastWeapons()
     {
+        if (ActiveWeapon == null) return;
         ActiveWeapon.gameObject.SetActive(false);
         ActiveWeapon = _weapons[(_weapons.IndexOf(ActiveWeapon) - 1) % _weapons.Count];
         ActiveWeapon.gameObject.SetActive(true);
@@ -96,12 +100,14 @@ public class Inventory : MonoBehaviour
     
     public void UseActiveItem()
     {
+        if (ActiveConsumable == null) return;
         if (ActiveConsumable && Time.timeScale > 0f)
             ActiveConsumable.Activate();
     }
     
     public void NextItem()
     {
+        if (ActiveConsumable == null) return;
         ActiveConsumable.gameObject.SetActive(false);
         ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) + 1) % _consumable.Count];
         ActiveConsumable.gameObject.SetActive(true);
@@ -110,6 +116,7 @@ public class Inventory : MonoBehaviour
 
     public void LastItem()
     {
+        if (ActiveConsumable == null) return;
         ActiveConsumable.gameObject.SetActive(false);
         ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) - 1) % _consumable.Count];
         ActiveConsumable.gameObject.SetActive(true);
