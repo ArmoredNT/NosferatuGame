@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a2547927688fee343a217933213c8ad2
+guid: 2d990e63719104145aaa927863dab791
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Bones
-    second: {fileID: 2100000, guid: 01b835b12b3739147b4ef383efeac76a, type: 2}
+      name: Stone
+    second: {fileID: 2100000, guid: 01b934509d9a953418aaf26fc2c0d81f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
