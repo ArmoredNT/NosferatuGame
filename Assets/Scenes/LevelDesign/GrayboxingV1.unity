@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.012
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
+  m_AmbientSkyColor: {r: 0.06289297, g: 0.06289297, b: 0.06289297, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 0.154
+  m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
@@ -25310,6 +25310,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bc0d75e6b4694a94cb2e743a8d992de1, type: 3}
   m_PrefabInstance: {fileID: 1671425843}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2122533573
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2122533575}
+  - component: {fileID: 2122533574}
+  m_Layer: 0
+  m_Name: Lighting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2122533574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122533573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17c4665c2557abd42a4379a2ba29d5f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SilentFilmController
+  silentFilmMaterial: {fileID: 2100000, guid: 8a70c6c6b1f9ec54b921afa59b2964a9, type: 2}
+  filmTint: {r: 0.88, g: 0.72, b: 0.45, a: 1}
+  tintStrength: 0.35
+  grainIntensity: 0.003
+  grainSize: 98
+  scratchIntensity: 0.01
+  dustIntensity: 0.01
+  vignetteIntensity: 0.43
+  vignetteSoftness: 1.4
+  flickerAmount: 0.035
+  largeFlickerChance: 0.025
+  largeFlickerAmount: 0.08
+  horizontalWeavePixels: 1.5
+  verticalWeavePixels: 1
+  rotationAmount: 0.08
+  filmFrameRate: 18
+--- !u!4 &2122533575
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122533573}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -109.41149, y: 1.42465, z: 36.54868}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2131545679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25767,3 +25827,4 @@ SceneRoots:
   - {fileID: 1281951955}
   - {fileID: 347492442}
   - {fileID: 1714342799}
+  - {fileID: 2122533575}
