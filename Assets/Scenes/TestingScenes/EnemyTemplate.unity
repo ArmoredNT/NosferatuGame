@@ -1890,11 +1890,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 442e5f7c08cf51342b15635bcf678589, type: 3}
---- !u!4 &668408116 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1051557708844446502, guid: 442e5f7c08cf51342b15635bcf678589, type: 3}
-  m_PrefabInstance: {fileID: 668408115}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &737435313
 GameObject:
   m_ObjectHideFlags: 0
@@ -3624,7 +3619,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!54 &998882058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4236,7 +4231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 080db54c6ef425b49a37f08648761ad4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnDirector
-  player: {fileID: 668408116}
+  player: {fileID: 998882050}
   entries:
   - data: {fileID: 11400000, guid: e900400601c81bd4e970bd3f2d3fc866, type: 2}
     weight: 1

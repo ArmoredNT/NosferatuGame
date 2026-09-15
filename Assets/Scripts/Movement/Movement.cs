@@ -183,6 +183,16 @@ public class Movement : MonoBehaviour
             return;
 
         Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+        
+        float signedAngle = Vector3.SignedAngle(
+            transform.rotation * Vector3.forward,
+            targetRotation * Vector3.forward,
+            Vector3.up
+        );
+        signedAngle = (Mathf.Clamp(signedAngle, -5f, 5f) * 0.1f) + 0.5f;
+        
+        animator.SetFloat("TurnAmount", signedAngle);
+       
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
     }
 
