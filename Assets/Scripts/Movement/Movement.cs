@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class Movement : MonoBehaviour
 {
+    [SerializeField] private Transform tempAim;
+    
     [SerializeField] private InputActionReference moveAction;
 
     [SerializeField] private float maxMoveSpeed = 6f;
@@ -171,9 +173,10 @@ public class Movement : MonoBehaviour
 
         if (!plane.Raycast(ray, out float distance))
             return;
-
+        
         Vector3 mouseWorldPosition = ray.GetPoint(distance);
         Vector3 lookDirection = mouseWorldPosition - transform.position;
+        tempAim.position = mouseWorldPosition;
         lookDirection.y = 0f;
 
         if (lookDirection.sqrMagnitude <= 0.001f)
@@ -188,10 +191,7 @@ public class Movement : MonoBehaviour
 
         Vector3 localMove = transform.InverseTransformDirection(_moveInput);
 
-        Vector2 animationDirection = new Vector2(
-            localMove.x,
-            localMove.z
-        );
+        Vector2 animationDirection = new Vector2(localMove.x, localMove.z);
 
         xAlignment = localMove.x;
         yAlignment = localMove.z;
