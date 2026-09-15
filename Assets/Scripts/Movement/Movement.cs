@@ -22,6 +22,13 @@ public class Movement : MonoBehaviour
 
     [SerializeField] private bool rotateTowardMouse = true;
     [SerializeField] private Camera targetCamera;
+    
+    [SerializeField] Animator animator;
+    [SerializeField, Range(-1f, 1f)]
+    private float xAlignment;
+    
+    [SerializeField, Range(-1f, 1f)]
+    private float yAlignment;
 
     private CharacterController _controller;
 
@@ -42,6 +49,8 @@ public class Movement : MonoBehaviour
 
         if (targetCamera == null)
             targetCamera = Camera.main;
+        
+        animator = GetComponent<Animator>();
     }
 
     private void OnEnable()
@@ -66,6 +75,7 @@ public class Movement : MonoBehaviour
         UpdateSpeed();
         Move();
         RotateCharacter();
+        LegAnimations();
     }
 
     private void ReadInput()
@@ -171,5 +181,22 @@ public class Movement : MonoBehaviour
 
         Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    }
+
+    void LegAnimations()
+    {
+
+        Vector3 localMove = transform.InverseTransformDirection(_moveInput);
+
+        Vector2 animationDirection = new Vector2(
+            localMove.x,
+            localMove.z
+        );
+
+        xAlignment = localMove.x;
+        yAlignment = localMove.z;
+
+        animator.SetFloat("X", localMove.x);
+        animator.SetFloat("Y", localMove.z);
     }
 }
