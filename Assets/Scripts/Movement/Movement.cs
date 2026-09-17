@@ -22,6 +22,7 @@ public class Movement : MonoBehaviour
     [SerializeField] private float gravity = -20f;
     [SerializeField] private float groundedGravity = -2f;
 
+    [SerializeField] private LayerMask aimLayer;
     [SerializeField] private bool rotateTowardMouse = true;
     [SerializeField] private Camera targetCamera;
     
@@ -170,13 +171,27 @@ public class Movement : MonoBehaviour
 
         Ray ray = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane plane = new Plane(Vector3.up, transform.position);
-
-        if (!plane.Raycast(ray, out float distance))
-            return;
         
-        Vector3 mouseWorldPosition = ray.GetPoint(distance);
+        Ray ray2 = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        Vector3 mouseWorldPosition;
+
+        if (Physics.Raycast(ray2, out RaycastHit hit, Mathf.Infinity, aimLayer))
+        {
+            mouseWorldPosition = hit.point;
+        }
+        else if (plane.Raycast(ray, out float distance))
+        {
+            mouseWorldPosition = ray.GetPoint(distance);
+        }
+        else
+        {
+            return;
+        }
+        
         Vector3 lookDirection = mouseWorldPosition - transform.position;
         tempAim.position = mouseWorldPosition;
+        
         lookDirection.y = 0f;
 
         if (lookDirection.sqrMagnitude <= 0.001f)

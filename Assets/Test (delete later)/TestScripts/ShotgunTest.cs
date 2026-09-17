@@ -54,7 +54,7 @@ public class ShotgunTest : RangedWeapon
 
         for (int i = 0; i < pelletCount; i++)
         {
-            Vector3 pelletDirection = GetSpreadDirection(shotTransform, spreadAngle.x, spreadAngle.y);
+            Vector3 pelletDirection = GetSpreadDirection(LookPoint, spreadAngle.x, spreadAngle.y);
 
             if (Physics.Raycast(origin, pelletDirection, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
             {
