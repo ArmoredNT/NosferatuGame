@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class Movement : MonoBehaviour
 {
+    [SerializeField] private Transform tempAim;
+    
     [SerializeField] private InputActionReference moveAction;
 
     [SerializeField] private float maxMoveSpeed = 6f;
@@ -20,8 +22,16 @@ public class Movement : MonoBehaviour
     [SerializeField] private float gravity = -20f;
     [SerializeField] private float groundedGravity = -2f;
 
+    [SerializeField] private LayerMask aimLayer;
     [SerializeField] private bool rotateTowardMouse = true;
     [SerializeField] private Camera targetCamera;
+    
+    [SerializeField] Animator animator;
+    [SerializeField, Range(-1f, 1f)]
+    private float xAlignment;
+    
+    [SerializeField, Range(-1f, 1f)]
+    private float yAlignment;
 
     private CharacterController _controller;
 
@@ -42,6 +52,8 @@ public class Movement : MonoBehaviour
 
         if (targetCamera == null)
             targetCamera = Camera.main;
+        
+        animator = GetComponent<Animator>();
     }
 
     private void OnEnable()
@@ -66,6 +78,7 @@ public class Movement : MonoBehaviour
         UpdateSpeed();
         Move();
         RotateCharacter();
+        LegAnimations();
     }
 
     private void ReadInput()
@@ -158,18 +171,57 @@ public class Movement : MonoBehaviour
 
         Ray ray = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane plane = new Plane(Vector3.up, transform.position);
+        
+        Ray ray2 = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-        if (!plane.Raycast(ray, out float distance))
+        Vector3 mouseWorldPosition;
+
+        if (Physics.Raycast(ray2, out RaycastHit hit, Mathf.Infinity, aimLayer))
+        {
+            mouseWorldPosition = hit.point;
+        }
+        else if (plane.Raycast(ray, out float distance))
+        {
+            mouseWorldPosition = ray.GetPoint(distance);
+        }
+        else
+        {
             return;
-
-        Vector3 mouseWorldPosition = ray.GetPoint(distance);
+        }
+        
         Vector3 lookDirection = mouseWorldPosition - transform.position;
+        tempAim.position = mouseWorldPosition + Vector3.up;
+        
         lookDirection.y = 0f;
 
         if (lookDirection.sqrMagnitude <= 0.001f)
             return;
 
         Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+        
+        float signedAngle = Vector3.SignedAngle(
+            transform.rotation * Vector3.forward,
+            targetRotation * Vector3.forward,
+            Vector3.up
+        );
+        signedAngle = (Mathf.Clamp(signedAngle, -5f, 5f) * 0.1f) + 0.5f;
+        
+        animator.SetFloat("TurnAmount", signedAngle);
+       
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    }
+
+    void LegAnimations()
+    {
+
+        Vector3 localMove = transform.InverseTransformDirection(_moveInput);
+
+        Vector2 animationDirection = new Vector2(localMove.x, localMove.z);
+
+        xAlignment = localMove.x;
+        yAlignment = localMove.z;
+
+        animator.SetFloat("X", localMove.x);
+        animator.SetFloat("Y", localMove.z);
     }
 }
