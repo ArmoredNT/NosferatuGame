@@ -1,0 +1,157 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class Bloodhound : EnemyBaseV2
+{
+    private enum State
+    {
+        Circling,
+        AttackRun,
+        Recovering
+    }
+
+    [Header("Pack")]
+    [SerializeField] private BloodhoundPack pack;
+
+    [Header("Circling")]
+    [SerializeField] private float circleRadius = 5f;
+    [SerializeField] private float circleSpeed = 50f;
+    [SerializeField] private float circlePointUpdateRate = 0.2f;
+
+    [Header("Attack Run")]
+    [SerializeField] private float attackSpeed = 6f;
+    [SerializeField] private float circleMoveSpeed = 3.5f;
+    [SerializeField] private float recoveryTime = 1.5f;
+
+    private State state = State.Circling;
+
+    private float circleAngle;
+    private float nextCircleUpdate;
+
+    private bool attackConnected;
+
+    public bool IsAttacking => state == State.AttackRun;
+
+    protected override void Start()
+    {
+        base.Start();
+
+        circleAngle = Random.Range(0f, 360f);
+
+        if (pack != null)
+            pack.Register(this);
+    }
+
+    public override void TakeDamage(int damage)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public override void Die()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    private void OnDestroy()
+    {
+        if (pack != null)
+            pack.Unregister(this);
+    }
+
+    private void Update()
+    {
+        if (target == null)
+            return;
+
+        switch (state)
+        {
+            case State.Circling:
+                CirclePlayer();
+                break;
+
+            case State.AttackRun:
+                AttackPlayer();
+                break;
+
+            case State.Recovering:
+                CirclePlayer();
+                break;
+        }
+    }
+
+    private void CirclePlayer()
+    {
+        agent.speed = circleMoveSpeed;
+
+        circleAngle += circleSpeed * Time.deltaTime;
+
+        if (Time.time < nextCircleUpdate)
+            return;
+
+        nextCircleUpdate = Time.time + circlePointUpdateRate;
+
+        float radians = circleAngle * Mathf.Deg2Rad;
+
+        Vector3 offset = new Vector3(
+            Mathf.Cos(radians),
+            0,
+            Mathf.Sin(radians)
+        ) * circleRadius;
+
+        Vector3 desiredPosition = target.position + offset;
+
+        if (NavMesh.SamplePosition(
+                desiredPosition,
+                out NavMeshHit hit,
+                2f,
+                NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }
+
+        FaceTarget();
+    }
+
+    public void BeginAttackRun()
+    {
+        if (state == State.AttackRun)
+            return;
+
+        attackConnected = false;
+        state = State.AttackRun;
+    }
+
+    private void AttackPlayer()
+    {
+        agent.speed = attackSpeed;
+        agent.SetDestination(target.position);
+
+        float distance = DistanceToTarget();
+
+        if (distance <= attackRange && !attackConnected)
+        {
+            attackConnected = true;
+
+            agent.isStopped = true;
+            FaceTarget();
+
+            // Trigger bite animation here.
+            // Animator.SetTrigger("Bite");
+
+            DealDamage();
+
+            StartCoroutine(Recover());
+        }
+    }
+
+    private IEnumerator Recover()
+    {
+        state = State.Recovering;
+
+        yield return new WaitForSeconds(recoveryTime);
+
+        agent.isStopped = false;
+        state = State.Circling;
+    }
+}
