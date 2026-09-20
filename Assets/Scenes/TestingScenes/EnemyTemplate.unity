@@ -843,6 +843,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
+      propertyPath: debugDrawTime
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
       propertyPath: timeBetweenAttacks
       value: 0.4
       objectReference: {fileID: 0}
@@ -4591,7 +4595,7 @@ MonoBehaviour:
   budgetPerSecond: 1.5
   spawnRadiusMin: 3
   spawnRadiusMax: 8
-  maxAlive: 100
+  maxAlive: 20
 --- !u!4 &1180397455
 Transform:
   m_ObjectHideFlags: 0

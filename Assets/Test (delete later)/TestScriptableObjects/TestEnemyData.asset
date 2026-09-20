@@ -15,16 +15,16 @@ MonoBehaviour:
   enemyId: 1
   moveStyle: 0
   maxHealth: 20
-  moveSpeed: 3.5
+  moveSpeed: 2
   damage: 5
-  aggroRange: 30
+  aggroRange: 40
   attackRange: 1.8
-  stopDistance: 1.2
-  preferredRange: 1
+  stopDistance: 0.1
+  preferredRange: 0.4
   slotRadius: 3
   attackCooldown: 1.2
   windupTime: 0.25
-  separationRadius: 1.1
-  separationStrength: 3
+  separationRadius: 3
+  separationStrength: 4
   nearPlayerSteeringDistance: 6
   repathInterval: 0.25

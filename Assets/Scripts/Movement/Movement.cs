@@ -190,7 +190,7 @@ public class Movement : MonoBehaviour
         }
         
         Vector3 lookDirection = mouseWorldPosition - transform.position;
-        tempAim.position = mouseWorldPosition;
+        tempAim.position = mouseWorldPosition + Vector3.up;
         
         lookDirection.y = 0f;
 
