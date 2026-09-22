@@ -56350,12 +56350,12 @@ MonoBehaviour:
   tintStrength: 0.35
   grainIntensity: 0.003
   grainSize: 98
-  scratchIntensity: 0.01
-  dustIntensity: 0.01
+  scratchIntensity: 0.038
+  dustIntensity: 0.012
   vignetteIntensity: 0.43
   vignetteSoftness: 1.4
-  flickerAmount: 0.035
-  largeFlickerChance: 0.025
+  flickerAmount: 0.05
+  largeFlickerChance: 0.1
   largeFlickerAmount: 0.08
   horizontalWeavePixels: 1.5
   verticalWeavePixels: 1
