@@ -28,7 +28,7 @@ Material:
     - _Contrast: 1.3
     - _DustIntensity: 0.01
     - _Flicker: 0
-    - _FrameSeed: 750
+    - _FrameSeed: 1187
     - _GateRotation: 0
     - _GrainIntensity: 0.003
     - _GrainSize: 98
