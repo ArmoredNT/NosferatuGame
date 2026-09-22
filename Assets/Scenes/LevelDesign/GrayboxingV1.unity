@@ -57487,7 +57487,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4717132032623759684}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -57588,7 +57588,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -57671,7 +57671,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &511932220017449513
 Transform:
   m_ObjectHideFlags: 0
@@ -57979,7 +57979,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &863623341189850947
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -58022,7 +58022,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &923307169387485278
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -58114,7 +58114,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1201242733031199087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58223,7 +58223,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -58370,7 +58370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1730880625688758576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58875,7 +58875,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &2481014123353721854
 GameObject:
   m_ObjectHideFlags: 0
@@ -58897,7 +58897,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!23 &2487885469652761850
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -59014,7 +59014,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!195 &2793136042986894793
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -59727,7 +59727,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!54 &4578578358624460812
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -60060,7 +60060,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &5336239191683314583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60139,7 +60139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!135 &5429699601726140283
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60790,7 +60790,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -60958,6 +60958,10 @@ PrefabInstance:
       propertyPath: tempAim
       value: 
       objectReference: {fileID: 7074391898585989910}
+    - target: {fileID: 8327767270124181266, guid: 4fb5202ce3d7cb14293021a047f5bf20, type: 3}
+      propertyPath: aimLayer.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 8389775641033556563, guid: 4fb5202ce3d7cb14293021a047f5bf20, type: 3}
       propertyPath: ammoUI
       value: 
@@ -61494,12 +61498,28 @@ PrefabInstance:
       value: ShotGunTest
       objectReference: {fileID: 0}
     - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
+      propertyPath: damage
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
       propertyPath: reloadTime
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
+      propertyPath: pelletCount
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
       propertyPath: debugDrawTime
       value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
+      propertyPath: spreadAngle.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
+      propertyPath: spreadAngle.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4854301099588825770, guid: 8f63a8887ee38c84a840559e9848b846, type: 3}
       propertyPath: timeBetweenAttacks
@@ -62156,7 +62176,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8913112579849037168
 Transform:
   m_ObjectHideFlags: 0
@@ -62326,7 +62346,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
