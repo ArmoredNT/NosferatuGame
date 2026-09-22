@@ -13,6 +13,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] public AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
+    [SerializeField] private Transform _lookPoint;
     
     public Player _player;
     public void AddWeapon(Weapon item)
@@ -27,6 +28,7 @@ public class Inventory : MonoBehaviour
         ActiveWeapon.transform.position = _hand.transform.position;
         ActiveWeapon.transform.rotation = _hand.transform.rotation;
         ActiveWeapon.transform.SetParent(_hand);
+        ActiveWeapon.LookPoint = _lookPoint;
         StatsManager.Instance.weaponsPickedUp += 1;
     }
     

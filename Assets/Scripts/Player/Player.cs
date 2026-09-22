@@ -29,7 +29,7 @@ public class Player : MonoBehaviour, IDamagable
 
     void Update()
     {
-        StatsManager.Instance.timeSurvived += Time.deltaTime;
+        //StatsManager.Instance.timeSurvived += Time.deltaTime;
     }
 
     public void TakeDamage(int damage)

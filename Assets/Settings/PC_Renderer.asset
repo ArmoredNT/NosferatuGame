@@ -101,7 +101,7 @@ MonoBehaviour:
         serializedVersion: 2
         m_Bits: 320
       PassNames: []
-    overrideMaterial: {fileID: 2100000, guid: 99bd4fc6266d298469a567731107ef0b, type: 2}
+    overrideMaterial: {fileID: 2100000, guid: 62a23b0eb56b7b54ca0d1fa94f12e6b5, type: 2}
     overrideMaterialPassIndex: 0
     overrideShader: {fileID: 0}
     overrideShaderPassIndex: 0

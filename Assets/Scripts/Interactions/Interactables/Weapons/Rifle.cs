@@ -50,7 +50,7 @@ public class Rifle : RangedWeapon
 
         Transform shotTransform = firePoint != null ? firePoint : transform;
         Vector3 origin = shotTransform.position;
-        Vector3 direction = shotTransform.forward;
+        Vector3 direction = LookPoint.forward;
 
         LayerMask hitMask = obstacleLayers | targetLayers;
 
