@@ -610,6 +610,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e4f66121755244a95e96f60df628d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloodhound
+  maxHealth: 10
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 2.3
   attackCooldown: 1.5
@@ -990,7 +992,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &199250973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1542,6 +1544,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e4f66121755244a95e96f60df628d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloodhound
+  maxHealth: 10
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 2.3
   attackCooldown: 1.5
@@ -2624,6 +2628,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -3456,6 +3462,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -4040,6 +4048,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -5719,6 +5729,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -6925,6 +6937,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -7481,6 +7495,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e4f66121755244a95e96f60df628d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloodhound
+  maxHealth: 10
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 2.3
   attackCooldown: 1.5
@@ -8178,6 +8194,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5
@@ -8749,6 +8767,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e4f66121755244a95e96f60df628d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloodhound
+  maxHealth: 10
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 2.3
   attackCooldown: 1.5
@@ -9581,6 +9601,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d409a52c215221342beda541dca79c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghoul
+  maxHealth: 30
+  currentHealth: 0
   target: {fileID: 998882050}
   attackRange: 1.5
   attackCooldown: 1.5

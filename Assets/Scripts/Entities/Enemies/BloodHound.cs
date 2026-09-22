@@ -45,12 +45,21 @@ public class Bloodhound : EnemyBaseV2
 
     public override void TakeDamage(int damage)
     {
-        throw new System.NotImplementedException();
+        currentHealth -= damage;
+        StatsManager.Instance.damageDealt += damage;
+        if (currentHealth <= 0f)
+            Die();
     }
 
     public override void Die()
     {
-        throw new System.NotImplementedException();
+        Destroy(gameObject);
+        //DropLoot();
+        //StatsManager.Instance.enemiesKilled += 1;
+        //state = EnemyState.Dead;
+        //agent.isStopped = true;
+        // EnemySlotManager.Instance.ReleaseSlot(this);
+        //EnemyPool.Instance.Release(this);
     }
 
     private void OnDestroy()

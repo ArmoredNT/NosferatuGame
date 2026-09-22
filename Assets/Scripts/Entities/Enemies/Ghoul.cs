@@ -54,7 +54,7 @@ public class Ghoul : EnemyBaseV2
     private float nextLungeCheck;
 
     private Vector3 wanderPosition;
-
+    
     private void Update()
     {
         if (target == null)
@@ -404,11 +404,20 @@ public class Ghoul : EnemyBaseV2
 
     public override void TakeDamage(int damage)
     {
-        throw new System.NotImplementedException();
+        currentHealth -= damage;
+        StatsManager.Instance.damageDealt += damage;
+        if (currentHealth <= 0f)
+            Die();
     }
 
     public override void Die()
     {
-        throw new System.NotImplementedException();
+        Destroy(gameObject);
+        //DropLoot();
+        //StatsManager.Instance.enemiesKilled += 1;
+        //state = EnemyState.Dead;
+        //agent.isStopped = true;
+       // EnemySlotManager.Instance.ReleaseSlot(this);
+        //EnemyPool.Instance.Release(this);
     }
 }

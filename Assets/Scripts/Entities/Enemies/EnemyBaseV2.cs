@@ -4,6 +4,10 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
 {
+    [Header("Health")]
+    [SerializeField] protected int maxHealth;
+    [SerializeField] protected int currentHealth;
+    
     [Header("Target")]
     [SerializeField] protected Transform target;
 
@@ -17,6 +21,8 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
 
     protected virtual void Awake()
     {
+        currentHealth = maxHealth;
+        
         agent = GetComponent<NavMeshAgent>();
     }
 
