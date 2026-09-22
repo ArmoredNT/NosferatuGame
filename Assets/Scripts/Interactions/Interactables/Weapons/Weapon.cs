@@ -11,6 +11,8 @@ public abstract class Weapon : Interactables
     [SerializeField] float timeBetweenAttacks;
     WaitForSeconds _wait;
 
+    public Transform LookPoint;
+
     protected bool _canAttack = true;
 
     protected AmmoUI ammoUI;
