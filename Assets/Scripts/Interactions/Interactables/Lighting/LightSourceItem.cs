@@ -1,0 +1,48 @@
+using UnityEngine;
+
+public class LightSourceItem : Interactables
+{
+
+    
+    [SerializeField] private bool isLit;
+    
+    [Header("Fuel")]
+    [SerializeField] private bool hasFuel;
+    [SerializeField] private float maxFuel;
+    float currentFuel;
+    
+    [Header("Size")]
+    [SerializeField] private float lightRadius;
+    
+    void Start()
+    {
+        
+    }
+
+    public override void Interact(GameObject origin)
+    {
+        //grab light
+    }
+
+    public void Light(GameObject origin)
+    {
+        TryLightItem();
+    }
+    
+    void TryLightItem()
+    {
+        if (hasFuel && !isLit)
+            isLit = true;
+        else
+        {
+            isLit = false;
+        }
+    }
+
+    public void ExtinguishLight()
+    {
+        isLit = false;
+    }
+    
+    
+}
