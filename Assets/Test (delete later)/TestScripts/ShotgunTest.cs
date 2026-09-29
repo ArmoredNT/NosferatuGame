@@ -15,6 +15,9 @@ public class ShotgunTest : RangedWeapon
     
     [SerializeField] private bool drawDebug = true;
     [SerializeField] private float debugDrawTime = 1f;
+    
+    [SerializeField] private float cameraShakeStrength = 3f;
+    [SerializeField] private float cameraShakeDuration = 0.1f;
    
     public override void Attack()
     {
@@ -45,7 +48,7 @@ public class ShotgunTest : RangedWeapon
 
     void Shoot()
     {
-        CameraFollow.Instance.Shake(0.1f, 10f);
+        CameraFollow.Instance.Shake(cameraShakeDuration, cameraShakeStrength);
         Transform shotTransform = firePoint != null ? firePoint : transform;
         Vector3 origin = shotTransform.position;
         LayerMask hitMask = obstacleLayers | targetLayers;
