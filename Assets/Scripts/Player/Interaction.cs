@@ -10,6 +10,11 @@ public sealed class Interaction : MonoBehaviour
     
     [SerializeField] private int maxColliders = 3;
     [SerializeField] private float scanInterval = 0.2f;
+    
+    [SerializeField] private float holdTime = 0.5f;
+
+    private float pressTime;
+    private bool isPressed;
 
     private Collider[] _hits;
 
@@ -135,6 +140,28 @@ public sealed class Interaction : MonoBehaviour
         //if (_previous.Contains(target)) _previous.Remove(target);
         target?.Interact(gameObject);
     }
+
+    public void InteractPressed()
+    {
+        pressTime = Time.time;
+        isPressed = true;
+    }
+    
+    public void InteractReleased()
+    {
+        if (!isPressed)
+            return;
+
+        float duration = Time.time - pressTime;
+
+        if (duration >= holdTime)
+            print("on butts");
+        else
+            InteractWith();
+
+        isPressed = false;
+    }
+    
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
