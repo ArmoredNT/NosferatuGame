@@ -8,6 +8,7 @@ public class Inventory : MonoBehaviour
 {
     public Weapon ActiveWeapon; 
     public Consumable ActiveConsumable;
+    public LightSourceItem ActiveLightSource;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
     [SerializeField] List<LightSourceItem> _lightSourceItem;
@@ -135,5 +136,15 @@ public class Inventory : MonoBehaviour
     public void RemoveItem(Consumable item)
     {
         _consumable.Remove(item);
+    }
+
+    public void LightLight()
+    {
+        
+    }
+
+    public void ExtinguishLight()
+    {
+        
     }
 }

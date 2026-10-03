@@ -109,6 +109,9 @@ public sealed class Interaction : MonoBehaviour
             triggerInteraction
         );
         
+        IInteractables closest = null;
+        float closestDist = float.MaxValue;
+        
         for (int i = 0; i < hitCount; i++)
         {
             Collider col = _hits[i];
@@ -125,11 +128,16 @@ public sealed class Interaction : MonoBehaviour
 
             if (targetObject.TryGetComponent<IInteractables>(out var target))
             {
-                return target;
+                //return target;
+                if (Vector3.Distance(transform.position, targetObject.transform.position) < closestDist)
+                {
+                    closest = target;
+                    closestDist = Vector3.Distance(transform.position, targetObject.transform.position);
+                }
             }
             
         }
-        return null;
+        return closest;
     }
     
     public void InteractWith()
@@ -139,6 +147,11 @@ public sealed class Interaction : MonoBehaviour
         //if (_currents.Contains(target)) _currents.Remove(target);
         //if (_previous.Contains(target)) _previous.Remove(target);
         target?.Interact(gameObject);
+    }
+    
+    public void InteractWithHeld()
+    {
+        //try to light or extinguish a fire
     }
 
     public void InteractPressed()
@@ -155,7 +168,7 @@ public sealed class Interaction : MonoBehaviour
         float duration = Time.time - pressTime;
 
         if (duration >= holdTime)
-            print("on butts");
+            InteractWithHeld();
         else
             InteractWith();
 

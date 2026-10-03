@@ -2,8 +2,6 @@ using UnityEngine;
 
 public abstract class LightSourceItem : Interactables
 {
-
-    
     [SerializeField] private bool isLit;
     
     [Header("Fuel")]
