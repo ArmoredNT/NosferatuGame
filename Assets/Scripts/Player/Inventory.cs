@@ -42,6 +42,13 @@ public class Inventory : MonoBehaviour
         StatsManager.Instance.consumablesPickedUp += 1;
     }
 
+    public void AddItem(LightSourceItem item)
+    {
+        _lightSourceItem.Add(item);
+        ActiveLightSource = item;
+        ActiveConsumable.gameObject.SetActive(true);
+    }
+
     public void UseActiveWeapon()
     {
         if (ActiveWeapon && Time.timeScale > 0f)

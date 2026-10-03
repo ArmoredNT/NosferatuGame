@@ -19,7 +19,14 @@ public abstract class LightSourceItem : Interactables
 
     public override void Interact(GameObject origin)
     {
-        //grab light
+        gameObject.SetActive(false);
+        DisableInteractText();
+        if (origin.TryGetComponent(out Inventory inventory))
+        {
+            inventory.AddItem(this);
+        }
+        
+        gameObject.layer = LayerMask.NameToLayer("Default");
     }
 
     public void Light(GameObject origin)
