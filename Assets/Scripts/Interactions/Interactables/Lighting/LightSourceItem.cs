@@ -9,8 +9,12 @@ public abstract class LightSourceItem : Interactables
     [SerializeField] private float maxFuel;
     float currentFuel;
     
-    [Header("Size")]
+    [Header("Scan")]
     [SerializeField] private float lightRadius;    
+    [SerializeField] private LayerMask targetLayers;
+    [SerializeField] private QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Collide;
+    
+    private Collider[] _hits;
 
     void Start()
     {
@@ -48,6 +52,56 @@ public abstract class LightSourceItem : Interactables
     {
         isLit = false;
     }
-    
-    
+
+    private void LightScan()
+    {
+        if (hasFuel && isLit)
+        {
+            
+        }
+        else if (isLit && !hasFuel)
+        {
+            ExtinguishLight();
+        }
+    }
+
+    void Scan()
+    {
+        int hitCount = Physics.OverlapSphereNonAlloc(
+            transform.position,
+            lightRadius,
+            _hits,
+            targetLayers,
+            triggerInteraction
+        );
+        
+        IInteractables closest = null;
+        float closestDist = float.MaxValue;
+        
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider col = _hits[i];
+            if (col == null)
+                continue;
+            
+            if (col.transform.root == transform.root)
+                continue;
+
+            GameObject targetObject = col.attachedRigidbody != null
+                ? col.attachedRigidbody.gameObject : col.gameObject;
+            
+            
+
+            if (targetObject.TryGetComponent<IInteractables>(out var target))
+            {
+                //return target;
+                if (Vector3.Distance(transform.position, targetObject.transform.position) < closestDist)
+                {
+                    closest = target;
+                    closestDist = Vector3.Distance(transform.position, targetObject.transform.position);
+                }
+            }
+            
+        }
+    }
 }
