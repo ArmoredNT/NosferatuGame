@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LightSourceItem : Interactables
+public abstract class LightSourceItem : Interactables
 {
 
     
@@ -12,11 +12,11 @@ public class LightSourceItem : Interactables
     float currentFuel;
     
     [Header("Size")]
-    [SerializeField] private float lightRadius;
-    
+    [SerializeField] private float lightRadius;    
+
     void Start()
     {
-        
+        currentFuel = maxFuel;
     }
 
     public override void Interact(GameObject origin)
