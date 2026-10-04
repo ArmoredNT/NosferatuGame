@@ -48,6 +48,12 @@ public abstract class LightSourceItem : Interactables
         }
     }
 
+    public void FlipLight()
+    {
+        if (isLit) ExtinguishLight();
+        else TryLightItem();
+    }
+
     public void ExtinguishLight()
     {
         isLit = false;

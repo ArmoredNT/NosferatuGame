@@ -17,6 +17,11 @@ public class Inventory : MonoBehaviour
     [SerializeField] private Transform _hand;
     [SerializeField] private Transform _lookPoint;
     
+    [SerializeField] private float holdTime = 0.5f;
+
+    private float pressTime;
+    private bool isPressed;
+    
     public Player _player;
     public void AddWeapon(Weapon item)
     {
@@ -145,13 +150,35 @@ public class Inventory : MonoBehaviour
         _consumable.Remove(item);
     }
 
-    public void LightLight()
+    void UpdateActiveLight()
     {
-        
+        print("tap");
+        ActiveLightSource.FlipLight();
     }
 
-    public void ExtinguishLight()
+    void UpdateClosestLight()
     {
-        
+        print("held");
+    }
+    
+    public void InteractPressed()
+    {
+        pressTime = Time.time;
+        isPressed = true;
+    }
+    
+    public void InteractReleased()
+    {
+        if (!isPressed)
+            return;
+
+        float duration = Time.time - pressTime;
+
+        if (duration >= holdTime)
+            UpdateClosestLight();
+        else
+            UpdateActiveLight();
+
+        isPressed = false;
     }
 }

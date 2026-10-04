@@ -68,8 +68,9 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeapon.performed += ctx => inventory.OnChangeWeapon(ctx);
         
         //input.Player.Interact.performed += ctx => interaction.InteractWith();
-        input.Player.Interact.started += ctx => interaction.InteractPressed();
-        input.Player.Interact.canceled += ctx => interaction.InteractReleased();
+        input.Player.Light.started += ctx => inventory.InteractPressed();
+        input.Player.Light.canceled += ctx => inventory.InteractReleased();
+        input.Player.Interact.performed += ctx => interaction.InteractWith();
 
         input.Player.Menu.performed += ctx => UIManager.Instance.ChangeMenu();
     }
@@ -83,9 +84,9 @@ public class Player : MonoBehaviour, IDamagable
         input.Player.ChangeWeaponButton.performed -= ctx => inventory.NextWeapon();
         input.Player.ChangeWeapon.performed -= ctx => inventory.OnChangeWeapon(ctx);
         
-        //input.Player.Interact.performed -= ctx => interaction.InteractWith();
-        input.Player.Interact.started -= ctx => interaction.InteractPressed();
-        input.Player.Interact.canceled -= ctx => interaction.InteractReleased();
+        input.Player.Interact.performed -= ctx => interaction.InteractWith();
+        input.Player.Light.started -= ctx => inventory.InteractPressed();
+        input.Player.Light.canceled -= ctx => inventory.InteractReleased();
         
         input.Player.Menu.performed -= ctx => UIManager.Instance.ChangeMenu();
         
