@@ -8,12 +8,19 @@ public class Inventory : MonoBehaviour
 {
     public Weapon ActiveWeapon; 
     public Consumable ActiveConsumable;
+    public LightSourceItem ActiveLightSource;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
+    [SerializeField] List<LightSourceItem> _lightSourceItem;
     [SerializeField] public AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
     [SerializeField] private Transform _lookPoint;
+    
+    [SerializeField] private float holdTime = 0.5f;
+
+    private float pressTime;
+    private bool isPressed;
     
     public Player _player;
     public void AddWeapon(Weapon item)
@@ -38,6 +45,13 @@ public class Inventory : MonoBehaviour
         ActiveConsumable = item;
         ActiveConsumable.gameObject.SetActive(true);
         StatsManager.Instance.consumablesPickedUp += 1;
+    }
+
+    public void AddItem(LightSourceItem item)
+    {
+        _lightSourceItem.Add(item);
+        ActiveLightSource = item;
+        ActiveConsumable.gameObject.SetActive(true);
     }
 
     public void UseActiveWeapon()
@@ -134,5 +148,37 @@ public class Inventory : MonoBehaviour
     public void RemoveItem(Consumable item)
     {
         _consumable.Remove(item);
+    }
+
+    void UpdateActiveLight()
+    {
+        print("tap");
+        ActiveLightSource.FlipLight();
+    }
+
+    void UpdateClosestLight()
+    {
+        print("held");
+    }
+    
+    public void InteractPressed()
+    {
+        pressTime = Time.time;
+        isPressed = true;
+    }
+    
+    public void InteractReleased()
+    {
+        if (!isPressed)
+            return;
+
+        float duration = Time.time - pressTime;
+
+        if (duration >= holdTime)
+            UpdateClosestLight();
+        else
+            UpdateActiveLight();
+
+        isPressed = false;
     }
 }

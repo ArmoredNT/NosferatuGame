@@ -39,7 +39,7 @@
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Hold",
+                    "interactions": "",
                     "initialStateCheck": false
                 },
                 {
@@ -85,6 +85,15 @@
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Light",
+                    "type": "Button",
+                    "id": "b2f15a4d-c3dc-4b95-bc7a-f4285fb66978",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap,Hold",
                     "initialStateCheck": false
                 }
             ],
@@ -471,6 +480,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9ab8c218-96a3-4042-8a23-93f558a60996",
+                    "path": "<Keyboard>/q",
+                    "interactions": "Tap,Hold",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Light",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

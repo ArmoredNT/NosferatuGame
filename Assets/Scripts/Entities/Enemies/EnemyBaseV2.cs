@@ -15,6 +15,9 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
     [SerializeField] protected float attackRange = 1.5f;
     [SerializeField] protected float attackCooldown = 1.5f;
     [SerializeField] protected int damage = 10;
+    
+    [Header("Light")]
+    [SerializeField] protected bool isLit = false;
 
     protected NavMeshAgent agent;
     protected float nextAttackTime;
@@ -82,4 +85,9 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
 
     public abstract void TakeDamage(int damage);
     public abstract void Die();
+
+    public void SetIsLit(bool isLit)
+    {
+        this.isLit = isLit;
+    }
 }

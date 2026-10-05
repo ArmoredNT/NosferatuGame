@@ -104,6 +104,9 @@ public sealed class Interaction : MonoBehaviour
             triggerInteraction
         );
         
+        IInteractables closest = null;
+        float closestDist = float.MaxValue;
+        
         for (int i = 0; i < hitCount; i++)
         {
             Collider col = _hits[i];
@@ -120,11 +123,16 @@ public sealed class Interaction : MonoBehaviour
 
             if (targetObject.TryGetComponent<IInteractables>(out var target))
             {
-                return target;
+                //return target;
+                if (Vector3.Distance(transform.position, targetObject.transform.position) < closestDist)
+                {
+                    closest = target;
+                    closestDist = Vector3.Distance(transform.position, targetObject.transform.position);
+                }
             }
             
         }
-        return null;
+        return closest;
     }
     
     public void InteractWith()
@@ -135,6 +143,14 @@ public sealed class Interaction : MonoBehaviour
         //if (_previous.Contains(target)) _previous.Remove(target);
         target?.Interact(gameObject);
     }
+    
+    public void InteractWithHeld()
+    {
+        //try to light or extinguish a fire
+    }
+
+    
+    
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;

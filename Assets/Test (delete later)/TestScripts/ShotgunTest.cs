@@ -6,7 +6,7 @@ public class ShotgunTest : RangedWeapon
 {
     [SerializeField] private int pelletCount = 12;
     [SerializeField] private float range = 30f;
-    [SerializeField] private Vector2 spreadAngle = new (20, 4);
+    [SerializeField] private Vector3 spreadAngle = new (20, 4, 4);
     
     [SerializeField] private LayerMask obstacleLayers;
     [SerializeField] private LayerMask targetLayers;
@@ -15,6 +15,9 @@ public class ShotgunTest : RangedWeapon
     
     [SerializeField] private bool drawDebug = true;
     [SerializeField] private float debugDrawTime = 1f;
+    
+    [SerializeField] private float cameraShakeStrength = 3f;
+    [SerializeField] private float cameraShakeDuration = 0.1f;
    
     public override void Attack()
     {
@@ -45,7 +48,7 @@ public class ShotgunTest : RangedWeapon
 
     void Shoot()
     {
-        CameraFollow.Instance.Shake(0.1f, 10f);
+        CameraFollow.Instance.Shake(cameraShakeDuration, cameraShakeStrength);
         Transform shotTransform = firePoint != null ? firePoint : transform;
         Vector3 origin = shotTransform.position;
         LayerMask hitMask = obstacleLayers | targetLayers;
@@ -54,7 +57,7 @@ public class ShotgunTest : RangedWeapon
 
         for (int i = 0; i < pelletCount; i++)
         {
-            Vector3 pelletDirection = GetSpreadDirection(LookPoint, spreadAngle.x, spreadAngle.y);
+            Vector3 pelletDirection = GetSpreadDirection(LookPoint, spreadAngle.x, spreadAngle.y, spreadAngle.z);
 
             if (Physics.Raycast(origin, pelletDirection, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
             {
@@ -110,17 +113,18 @@ public class ShotgunTest : RangedWeapon
     
     private Vector3 GetSpreadDirection(Transform originTransform, float maxSpreadAngle)
     {
-        Vector2 circle = Random.insideUnitCircle * maxSpreadAngle;
-        Quaternion spreadRotation = Quaternion.Euler(circle.y, circle.x, 0f);
+        Vector3 circle = Random.insideUnitCircle * maxSpreadAngle;
+        Quaternion spreadRotation = Quaternion.Euler(circle.x, circle.y, circle.z);
         return (originTransform.rotation * spreadRotation * Vector3.forward).normalized;
     }
     
-    private Vector3 GetSpreadDirection(Transform originTransform, float spreadX, float spreadY)
+    private Vector3 GetSpreadDirection(Transform originTransform, float spreadX, float spreadY, float spreadZ)
     {
         float yaw = Random.Range(-spreadX, spreadX);  
         float pitch = Random.Range(-spreadY, spreadY); 
+        float roll = Random.Range(-spreadZ, spreadZ);
 
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, roll);
         return (originTransform.rotation * rotation * Vector3.forward).normalized;
     }
     private struct HitData

@@ -1,5 +1,26 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-708122487004015541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53f8f22c3df675e4ebb7549527109555, type: 3}
+  m_Name: FPVolumetricFog
+  m_EditorClassIdentifier: UniversalFPVolumetricFog::UniversalForwardPlusVolumetric.FPVolumetricFog
+  m_Active: 1
+  renderPassEvent: 550
+  resources:
+    volumeVoxelizationCS: {fileID: 7200000, guid: dcae1ab958dd06047b691a4f76998d0f, type: 3}
+    volumetricLightingCS: {fileID: 7200000, guid: 633f6c93e531b7649877f1ee6af81206, type: 3}
+    volumetricLightingFilteringCS: {fileID: 7200000, guid: e7c6734610ba8774789df5bebb773484, type: 3}
+    generateMaxZCS: {fileID: 7200000, guid: ef07e1cecfcf17849b9dabc5c283c5d1, type: 3}
+    defaultLocalVolumeShader: {fileID: 7200000, guid: 0661a81e303cf794890df5e603c4f35b, type: 3}
+    resolveMat: {fileID: 2100000, guid: 2acfffc3c62e9b24b813c8247c7ab5b7, type: 2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30,7 +51,8 @@ MonoBehaviour:
   - {fileID: 6498076978232099615}
   - {fileID: 5984922224692492209}
   - {fileID: 2591638548038989892}
-  m_RendererFeatureMap: ad6b866f10d7b46cdf23a4c3a062d74e1f03ab5a95ce2d5ab1f722cb0db70e5344b812428759f723
+  - {fileID: -708122487004015541}
+  m_RendererFeatureMap: ad6b866f10d7b46cdf23a4c3a062d74e1f03ab5a95ce2d5ab1f722cb0db70e5344b812428759f7234bd4a890593e2cf6
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -91,7 +113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b3d386ba5cd94485973aee1479b272e, type: 3}
   m_Name: PlayerSilhouette
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.RenderObjects
-  m_Active: 1
+  m_Active: 0
   settings:
     passTag: PlayerSilhouette
     Event: 300
@@ -108,12 +130,12 @@ MonoBehaviour:
     overrideMode: 1
     overrideDepthState: 1
     depthCompareFunction: 5
-    enableWrite: 1
+    enableWrite: 0
     stencilSettings:
       overrideStencilState: 0
       stencilReference: 0
       stencilCompareFunction: 8
-      passOperation: 0
+      passOperation: 2
       failOperation: 0
       zFailOperation: 0
     cameraSettings:
@@ -141,7 +163,7 @@ MonoBehaviour:
       RenderQueueType: 0
       LayerMask:
         serializedVersion: 2
-        m_Bits: 1024
+        m_Bits: 1184
       PassNames: []
     overrideMaterial: {fileID: 0}
     overrideMaterialPassIndex: 0
