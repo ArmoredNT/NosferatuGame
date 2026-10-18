@@ -15,10 +15,15 @@ public abstract class LightSourceItem : Interactables
     [SerializeField] private QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Collide;
     
     private Collider[] _hits;
+    
+    [SerializeField] private Light light;
 
     void Start()
     {
         currentFuel = maxFuel;
+        hasFuel = true;
+        light.gameObject.SetActive(false);
+        print("light");
     }
 
     public override void Interact(GameObject origin)
@@ -41,10 +46,14 @@ public abstract class LightSourceItem : Interactables
     void TryLightItem()
     {
         if (hasFuel && !isLit)
+        {
             isLit = true;
+            light.gameObject.SetActive(true);
+        }
         else
         {
             isLit = false;
+            
         }
     }
 
@@ -57,6 +66,7 @@ public abstract class LightSourceItem : Interactables
     public void ExtinguishLight()
     {
         isLit = false;
+        light.gameObject.SetActive(false);
     }
 
     private void LightScan()
