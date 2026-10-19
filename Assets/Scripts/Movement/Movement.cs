@@ -1,22 +1,30 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(CharacterController))]
 public class Movement : MonoBehaviour
 {
     [SerializeField] private Transform tempAim;
-    
+
     [SerializeField] private InputActionReference moveAction;
 
     [SerializeField] private float maxMoveSpeed = 6f;
     [SerializeField] private float rotationSpeed = 15f;
 
-    [SerializeField] private AnimationCurve accelerationCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-    [SerializeField] private AnimationCurve decelerationCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+    [SerializeField] private AnimationCurve accelerationCurve =
+        AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+    [SerializeField] private AnimationCurve decelerationCurve =
+        AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+
     [SerializeField] private float accelerationDuration = 0.2f;
     [SerializeField] private float decelerationDuration = 0.15f;
 
-    [SerializeField] private AnimationCurve directionChangeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    [SerializeField] private AnimationCurve directionChangeCurve =
+        AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
     [SerializeField] private float directionChangeDuration = 0.1f;
 
     [SerializeField] private float gravity = -20f;
@@ -25,13 +33,21 @@ public class Movement : MonoBehaviour
     [SerializeField] private LayerMask aimLayer;
     [SerializeField] private bool rotateTowardMouse = true;
     [SerializeField] private Camera targetCamera;
-    
-    [SerializeField] Animator animator;
+
+    [SerializeField] private Animator animator;
+
     [SerializeField, Range(-1f, 1f)]
     private float xAlignment;
-    
+
     [SerializeField, Range(-1f, 1f)]
     private float yAlignment;
+
+    [Header("Movement Slowdown")]
+    [SerializeField] private float slowTransitionSpeed = 8f;
+
+    private readonly HashSet<DifficultTerrain> _slowZones = new();
+
+    private float _currentSpeedMultiplier = 1f;
 
     private CharacterController _controller;
 
@@ -52,7 +68,7 @@ public class Movement : MonoBehaviour
 
         if (targetCamera == null)
             targetCamera = Camera.main;
-        
+
         animator = GetComponent<Animator>();
     }
 
@@ -66,6 +82,9 @@ public class Movement : MonoBehaviour
     {
         if (moveAction != null && moveAction.action != null)
             moveAction.action.Disable();
+
+        _slowZones.Clear();
+        _currentSpeedMultiplier = 1f;
     }
 
     private void Update()
@@ -91,7 +110,11 @@ public class Movement : MonoBehaviour
 
     private void ConvertInput()
     {
-        _moveInput = new Vector3(_rawMoveInput.x, 0f, _rawMoveInput.y).normalized;
+        _moveInput = new Vector3(
+            _rawMoveInput.x,
+            0f,
+            _rawMoveInput.y
+        ).normalized;
     }
 
     private void ApplyGravity()
@@ -107,7 +130,10 @@ public class Movement : MonoBehaviour
         Vector3 forward = Vector3.forward;
         Vector3 right = Vector3.right;
 
-        Vector3 newTarget = (forward * _moveInput.z + right * _moveInput.x).normalized;
+        Vector3 newTarget = (
+            forward * _moveInput.z +
+            right * _moveInput.x
+        ).normalized;
 
         if (newTarget.sqrMagnitude > 0.001f)
         {
@@ -126,6 +152,7 @@ public class Movement : MonoBehaviour
         _directionChangeTime += Time.deltaTime;
 
         float t = directionChangeDuration > 0f ? Mathf.Clamp01(_directionChangeTime / directionChangeDuration) : 1f;
+
         float curveT = directionChangeCurve.Evaluate(t);
 
         _currentDirection = Vector3.Slerp(_currentDirection, _targetDirection, curveT).normalized;
@@ -141,6 +168,7 @@ public class Movement : MonoBehaviour
             _accelerationTime += Time.deltaTime;
 
             float t = accelerationDuration > 0f ? Mathf.Clamp01(_accelerationTime / accelerationDuration) : 1f;
+
             _currentMoveSpeed = accelerationCurve.Evaluate(t) * maxMoveSpeed;
         }
         else
@@ -149,6 +177,7 @@ public class Movement : MonoBehaviour
             _decelerationTime += Time.deltaTime;
 
             float t = decelerationDuration > 0f ? Mathf.Clamp01(_decelerationTime / decelerationDuration) : 1f;
+
             _currentMoveSpeed = decelerationCurve.Evaluate(t) * maxMoveSpeed;
 
             if (t >= 1f)
@@ -156,9 +185,40 @@ public class Movement : MonoBehaviour
         }
     }
 
+    public void AddSlowZone(DifficultTerrain zone)
+    {
+        if (zone != null)
+            _slowZones.Add(zone);
+    }
+
+    public void RemoveSlowZone(DifficultTerrain zone)
+    {
+        _slowZones.Remove(zone);
+    }
+
+    private float GetTargetSpeedMultiplier()
+    {
+        float multiplier = 1f;
+
+        foreach (DifficultTerrain zone in _slowZones)
+        {
+            if (zone != null && zone.isActiveAndEnabled)
+            {
+                multiplier = Mathf.Min(multiplier, zone.SpeedMultiplier);
+            }
+        }
+
+        return multiplier;
+    }
+
     private void Move()
     {
-        Vector3 horizontalVelocity = _currentDirection * _currentMoveSpeed;
+        float targetMultiplier = GetTargetSpeedMultiplier();
+
+        _currentSpeedMultiplier = Mathf.MoveTowards(_currentSpeedMultiplier, targetMultiplier, slowTransitionSpeed * Time.deltaTime);
+
+        Vector3 horizontalVelocity = _currentDirection * (_currentMoveSpeed * _currentSpeedMultiplier);
+
         Vector3 verticalMove = Vector3.up * _verticalVelocity;
 
         _controller.Move((horizontalVelocity + verticalMove) * Time.deltaTime);
@@ -169,14 +229,26 @@ public class Movement : MonoBehaviour
         if (!rotateTowardMouse || targetCamera == null || Mouse.current == null)
             return;
 
-        Ray ray = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        Plane plane = new Plane(Vector3.up, transform.position);
-        
-        Ray ray2 = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Ray ray = targetCamera.ScreenPointToRay(
+            Mouse.current.position.ReadValue()
+        );
+
+        Plane plane = new Plane(
+            Vector3.up,
+            transform.position
+        );
+
+        Ray ray2 = targetCamera.ScreenPointToRay(
+            Mouse.current.position.ReadValue()
+        );
 
         Vector3 mouseWorldPosition;
 
-        if (Physics.Raycast(ray2, out RaycastHit hit, Mathf.Infinity, aimLayer))
+        if (Physics.Raycast(
+            ray2,
+            out RaycastHit hit,
+            Mathf.Infinity,
+            aimLayer))
         {
             mouseWorldPosition = hit.point;
         }
@@ -188,40 +260,60 @@ public class Movement : MonoBehaviour
         {
             return;
         }
-        
-        Vector3 lookDirection = mouseWorldPosition - transform.position;
-        tempAim.position = mouseWorldPosition;// + Vector3.up;
-        
+
+        Vector3 lookDirection =
+            mouseWorldPosition - transform.position;
+
+        if (tempAim != null)
+            tempAim.position = mouseWorldPosition;
+
         lookDirection.y = 0f;
 
         if (lookDirection.sqrMagnitude <= 0.001f)
             return;
 
-        Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
-        
+        Quaternion targetRotation = Quaternion.LookRotation(
+            lookDirection.normalized,
+            Vector3.up
+        );
+
         float signedAngle = Vector3.SignedAngle(
             transform.rotation * Vector3.forward,
             targetRotation * Vector3.forward,
             Vector3.up
         );
-        signedAngle = (Mathf.Clamp(signedAngle, -5f, 5f) * 0.1f) + 0.5f;
-        
-        animator.SetFloat("TurnAmount", signedAngle);
-       
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+        signedAngle = (
+            Mathf.Clamp(signedAngle, -5f, 5f) * 0.1f
+        ) + 0.5f;
+
+        if (animator != null)
+            animator.SetFloat("TurnAmount", signedAngle);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            rotationSpeed * Time.deltaTime
+        );
     }
 
-    void LegAnimations()
+    private void LegAnimations()
     {
+        Vector3 localMove =
+            transform.InverseTransformDirection(_moveInput);
 
-        Vector3 localMove = transform.InverseTransformDirection(_moveInput);
-
-        Vector2 animationDirection = new Vector2(localMove.x, localMove.z);
+        Vector2 animationDirection = new Vector2(
+            localMove.x,
+            localMove.z
+        );
 
         xAlignment = localMove.x;
         yAlignment = localMove.z;
 
-        animator.SetFloat("X", localMove.x);
-        animator.SetFloat("Y", localMove.z);
+        if (animator != null)
+        {
+            animator.SetFloat("X", localMove.x);
+            animator.SetFloat("Y", localMove.z);
+        }
     }
 }
