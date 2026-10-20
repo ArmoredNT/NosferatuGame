@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BloodhoundPack : MonoBehaviour
+public class BloodhoundPack : PackBase
 {
     [SerializeField] private float timeBetweenAttackers = 2f;
 
@@ -15,6 +15,7 @@ public class BloodhoundPack : MonoBehaviour
         foreach (Bloodhound bh in GetComponentsInChildren<Bloodhound>())
         {
             Register(bh);
+            bh.target = target;
         }
     }
     public void Register(Bloodhound hound)

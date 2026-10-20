@@ -102,11 +102,7 @@ public class Bloodhound : EnemyBaseV2
 
         float radians = circleAngle * Mathf.Deg2Rad;
 
-        Vector3 offset = new Vector3(
-            Mathf.Cos(radians),
-            0,
-            Mathf.Sin(radians)
-        ) * circleRadius;
+        Vector3 offset = new Vector3(Mathf.Cos(radians), 0, Mathf.Sin(radians)) * circleRadius;
 
         Vector3 desiredPosition = target.position + offset;
 
@@ -144,8 +140,7 @@ public class Bloodhound : EnemyBaseV2
 
             agent.isStopped = true;
             FaceTarget();
-
-            // Trigger bite animation here.
+            
             // Animator.SetTrigger("Bite");
 
             DealDamage();

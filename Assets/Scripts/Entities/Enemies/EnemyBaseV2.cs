@@ -9,7 +9,7 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
     [SerializeField] protected int currentHealth;
     
     [Header("Target")]
-    [SerializeField] protected Transform target;
+    [SerializeField] public Transform target;
 
     [Header("Combat")]
     [SerializeField] protected float attackRange = 1.5f;

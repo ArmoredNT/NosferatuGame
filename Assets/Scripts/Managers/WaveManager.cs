@@ -35,6 +35,7 @@ public class WaveManager : Singleton<WaveManager>
     [Header("Wave Settings")]
     [SerializeField] private List<Wave> waves = new();
     [SerializeField] private float timeBetweenWaves = 5f;
+    [SerializeField] private GameObject target = null;
 
     private int currentWaveIndex = -1;
     private int enemiesAlive;
