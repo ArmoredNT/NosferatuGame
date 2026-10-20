@@ -40,8 +40,9 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Width: 0.79
-    m_Colors: []
+    - _Width: 0.23
+    m_Colors:
+    - _Color: {r: 2, g: 2, b: 2, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &184818667495919491
