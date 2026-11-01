@@ -21,6 +21,7 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
 
     protected NavMeshAgent agent;
     protected float nextAttackTime;
+    protected bool hasDied;
 
     protected virtual void Awake()
     {
@@ -80,7 +81,11 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
     
     protected virtual void DealDamage()
     {
-        Debug.Log($"{name} attacked player for {damage} damage.");
+        if (target == null || Time.timeScale <= 0f)
+            return;
+
+        IDamagable damageable = target.GetComponentInParent<IDamagable>();
+        damageable?.TakeDamage(damage);
     }
 
     public abstract void TakeDamage(int damage);

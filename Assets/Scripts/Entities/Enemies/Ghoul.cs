@@ -420,7 +420,11 @@ public class Ghoul : EnemyBaseV2
 
     public override void Die()
     {
-        WaveManager.Instance.EnemyDied();
+        if (hasDied)
+            return;
+        hasDied = true;
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.EnemyDied(this);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
         //state = EnemyState.Dead;

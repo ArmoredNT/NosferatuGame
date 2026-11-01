@@ -4614,6 +4614,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
   m_PrefabInstance: {fileID: 197668164}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &198477145
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_Name
+      value: HandheldLight
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -109.259186
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0000003892835
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 33.636612
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8824b720d5d1430cb5209597dd897833, type: 3}
 --- !u!1 &198727157 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
@@ -9741,6 +9798,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 396804699}
+  - component: {fileID: 900000400}
   m_Layer: 0
   m_Name: Hedges (2)
   m_TagString: Untagged
@@ -22999,6 +23057,106 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2001499554}
   m_SourcePrefab: {fileID: 100100000, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
+--- !u!114 &900000400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396804698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!114 &900000401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033585110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!114 &900000402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532707764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!114 &900000403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625628204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!114 &900000404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733869158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &903531668 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
@@ -23862,26 +24020,6 @@ PrefabInstance:
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 948435737}
-    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
-      propertyPath: waves.Array.data[0].spawnInterval
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
-      propertyPath: waves.Array.data[0].enemies.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
-      propertyPath: waves.Array.data[0].enemies.Array.data[1].weight
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
-      propertyPath: waves.Array.data[0].enemies.Array.data[0].enemyPrefab
-      value: 
-      objectReference: {fileID: 4528165973255539298}
-    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
-      propertyPath: waves.Array.data[0].enemies.Array.data[1].enemyPrefab
-      value: 
-      objectReference: {fileID: 233539154}
     - target: {fileID: 4952733057347172235, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
       propertyPath: m_Name
       value: WaveManager
@@ -26470,6 +26608,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1033585111}
+  - component: {fileID: 900000401}
   m_Layer: 0
   m_Name: Hedges (1)
   m_TagString: Untagged
@@ -40693,6 +40832,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1532707765}
+  - component: {fileID: 900000402}
   m_Layer: 0
   m_Name: Hedges
   m_TagString: Untagged
@@ -43239,6 +43379,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1625628205}
+  - component: {fileID: 900000403}
   m_Layer: 0
   m_Name: Hedges
   m_TagString: Untagged
@@ -45801,6 +45942,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1733869159}
+  - component: {fileID: 900000404}
   m_Layer: 0
   m_Name: Hedges (1)
   m_TagString: Untagged
@@ -60355,7 +60497,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 704216156529357512}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 080db54c6ef425b49a37f08648761ad4, type: 3}
   m_Name: 
@@ -62765,3 +62907,4 @@ SceneRoots:
   - {fileID: 1733260703}
   - {fileID: 937312687}
   - {fileID: 654477726}
+  - {fileID: 198477145}

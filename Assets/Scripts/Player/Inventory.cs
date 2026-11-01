@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,10 +9,11 @@ public class Inventory : MonoBehaviour
     public LightSourceItem ActiveLightSource;
     [SerializeField] List<Weapon> _weapons;
     [SerializeField] List<Consumable> _consumable;
-    [SerializeField] List<LightSourceItem> _lightSourceItem;
+    [SerializeField] List<LightSourceItem> _lightSourceItem = new();
     [SerializeField] public AmmoUI ammoUI;
 
     [SerializeField] private Transform _hand;
+    [SerializeField] private Transform _lightHand;
     [SerializeField] private Transform _lookPoint;
     
     [SerializeField] private float holdTime = 0.5f;
@@ -49,9 +48,28 @@ public class Inventory : MonoBehaviour
 
     public void AddItem(LightSourceItem item)
     {
+        if (item == null || _lightSourceItem.Contains(item))
+            return;
+
+        if (ActiveLightSource != null)
+            ActiveLightSource.gameObject.SetActive(false);
+
         _lightSourceItem.Add(item);
         ActiveLightSource = item;
-        ActiveConsumable.gameObject.SetActive(true);
+        item.DisableInteractText();
+
+        Transform hand = _lightHand != null ? _lightHand : _hand;
+        if (hand == null)
+            hand = transform;
+
+        item.transform.SetParent(hand, false);
+        item.transform.localPosition = Vector3.zero;
+        item.transform.localRotation = Quaternion.identity;
+
+        if (item is HandheldLightSource handheldLight)
+            handheldLight.Equip();
+
+        item.gameObject.SetActive(true);
     }
 
     public void UseActiveWeapon()
@@ -152,8 +170,8 @@ public class Inventory : MonoBehaviour
 
     void UpdateActiveLight()
     {
-        print("tap");
-        ActiveLightSource.FlipLight();
+        if (ActiveLightSource != null && Time.timeScale > 0f)
+            ActiveLightSource.FlipLight();
     }
 
     void UpdateClosestLight()
@@ -163,6 +181,9 @@ public class Inventory : MonoBehaviour
     
     public void InteractPressed()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         pressTime = Time.time;
         isPressed = true;
     }
@@ -170,6 +191,10 @@ public class Inventory : MonoBehaviour
     public void InteractReleased()
     {
         if (!isPressed)
+            return;
+
+        isPressed = false;
+        if (Time.timeScale <= 0f)
             return;
 
         float duration = Time.time - pressTime;

@@ -4,6 +4,7 @@ public class UIManager : Singleton<UIManager>
 {
     
     MenuUI menuUI;
+    private bool isEnding;
     
     public void QuitGame()
     {
@@ -16,11 +17,43 @@ public class UIManager : Singleton<UIManager>
 
     public void LoadScene(string sceneName)
     {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+    }
+
+    public void EndGame()
+    {
+        FinishGame("EndScreen");
+    }
+
+    public void WinGame()
+    {
+        FinishGame("WinScreen");
+    }
+
+    private void FinishGame(string sceneName)
+    {
+        if (isEnding)
+            return;
+
+        isEnding = true;
+        Time.timeScale = 0f;
+        StartCoroutine(ShowEndScreen(sceneName));
+    }
+
+    private System.Collections.IEnumerator ShowEndScreen(string sceneName)
+    {
+        yield return null;
+        LoadScene(sceneName);
     }
 
     public void ChangeMenu()
     {
+        if (isEnding)
+            return;
+
         if (menuUI != null)
         {
             if (!menuUI.gameObject.activeSelf)

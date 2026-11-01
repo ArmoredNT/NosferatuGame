@@ -55,7 +55,13 @@ public class Bloodhound : EnemyBaseV2
 
     public override void Die()
     {
-        pack.Unregister(this);
+        if (hasDied)
+            return;
+        hasDied = true;
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.EnemyDied(this);
+        if (pack != null)
+            pack.Unregister(this);
         Destroy(gameObject);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;

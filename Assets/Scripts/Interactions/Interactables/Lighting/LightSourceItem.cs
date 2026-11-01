@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public abstract class LightSourceItem : Interactables
@@ -29,12 +28,18 @@ public abstract class LightSourceItem : Interactables
     //[SerializeField] private Light light;
     [SerializeField] private GameObject light;
 
-    void Start()
+    protected virtual void Awake()
     {
+        _hits = new Collider[Mathf.Max(1, maxColliders)];
+    }
+
+    public override void Start()
+    {
+        base.Start();
         currentFuel = maxFuel;
         hasFuel = true;
-        light.gameObject.SetActive(false);
-        _hits = new Collider[maxColliders];
+        if (light != null)
+            light.SetActive(isLit);
     }
 
     void Update()
@@ -49,14 +54,11 @@ public abstract class LightSourceItem : Interactables
 
     public override void Interact(GameObject origin)
     {
-        gameObject.SetActive(false);
-        DisableInteractText();
         if (origin.TryGetComponent(out Inventory inventory))
         {
+            DisableInteractText();
             inventory.AddItem(this);
         }
-        
-        gameObject.layer = LayerMask.NameToLayer("Default");
     }
 
     public void Light(GameObject origin)
@@ -69,11 +71,13 @@ public abstract class LightSourceItem : Interactables
         if (hasFuel && !isLit)
         {
             isLit = true;
-            light.gameObject.SetActive(true);
+            if (light != null)
+                light.SetActive(true);
+            Scan();
         }
         else
         {
-            isLit = false;
+            ExtinguishLight();
             
         }
     }
@@ -87,7 +91,25 @@ public abstract class LightSourceItem : Interactables
     public void ExtinguishLight()
     {
         isLit = false;
-        light.gameObject.SetActive(false);
+        if (light != null)
+            light.SetActive(false);
+        ClearIlluminatedEnemies();
+    }
+
+    protected virtual void OnDisable()
+    {
+        ExtinguishLight();
+    }
+
+    private void ClearIlluminatedEnemies()
+    {
+        foreach (var enemy in _previous)
+        {
+            if (enemy != null)
+                enemy.SetIsLit(false);
+        }
+        _previous.Clear();
+        _currents.Clear();
     }
 
     private void LightScan()
@@ -126,7 +148,8 @@ public abstract class LightSourceItem : Interactables
 
             GameObject targetObject = col.attachedRigidbody != null ? col.attachedRigidbody.gameObject : col.gameObject;
             
-            if (targetObject.TryGetComponent<EnemyBaseV2>(out var target))
+            var target = targetObject.GetComponentInParent<EnemyBaseV2>();
+            if (target != null)
             {
                 if (!_previous.Contains(target))
                 {
@@ -141,7 +164,7 @@ public abstract class LightSourceItem : Interactables
         foreach (var target in _previous)
         {
             
-            if (!_currents.Contains(target))
+            if (target != null && !_currents.Contains(target))
             {
                 target.SetIsLit(false);
             }
