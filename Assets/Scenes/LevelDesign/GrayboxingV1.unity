@@ -6374,6 +6374,47 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
   m_PrefabInstance: {fileID: 1380223544}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &262684795
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_Name
+      value: HolyGrenade (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 37.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwTargetLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
 --- !u!1001 &264423286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23157,6 +23198,68 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!1001 &900002100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 35.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+--- !u!1001 &900002101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1887922983631944110, guid: b7136b218f334156a29ff1938f9302db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -109.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: b7136b218f334156a29ff1938f9302db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: b7136b218f334156a29ff1938f9302db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 35.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: b7136b218f334156a29ff1938f9302db, type: 3}
+      propertyPath: groundLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b7136b218f334156a29ff1938f9302db, type: 3}
 --- !u!1 &903531668 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
@@ -25300,6 +25403,47 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c01c42fb4c581d5419857ffce4c9896b, type: 3}
   m_PrefabInstance: {fileID: 996057023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &997720021
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_Name
+      value: HolyGrenade (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 36.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwTargetLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
 --- !u!1001 &1004185393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33732,6 +33876,47 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.006121123, y: 0.007968328, z: 0.0017430305}
   m_Center: {x: 0, y: 0.003984164, z: 0.000000014901161}
+--- !u!1001 &1278330081
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_Name
+      value: HolyGrenade (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -110.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 36.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwTargetLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
 --- !u!1 &1281951951
 GameObject:
   m_ObjectHideFlags: 0
@@ -37226,6 +37411,47 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.006121123, y: 0.007968328, z: 0.0017430305}
   m_Center: {x: 0, y: 0.003984164, z: 0}
+--- !u!1001 &1417787195
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_Name
+      value: HolyGrenade (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -109.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 36.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwTargetLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
 --- !u!1001 &1418172331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56529,6 +56755,47 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cba3b4e1920489c489878940885d2a13, type: 3}
   m_PrefabInstance: {fileID: 2107450824}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2109514382
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1214191857562453493, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_Name
+      value: HolyGrenade (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887922983631944110, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 38.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: upwardSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441052624554764801, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
+      propertyPath: throwTargetLayers.m_Bits
+      value: 1559
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97cee224a5484b0787182f21feb78cff, type: 3}
 --- !u!1001 &2112543525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62908,3 +63175,10 @@ SceneRoots:
   - {fileID: 937312687}
   - {fileID: 654477726}
   - {fileID: 198477145}
+  - {fileID: 900002100}
+  - {fileID: 1417787195}
+  - {fileID: 1278330081}
+  - {fileID: 997720021}
+  - {fileID: 262684795}
+  - {fileID: 2109514382}
+  - {fileID: 900002101}

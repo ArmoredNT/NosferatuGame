@@ -8,7 +8,8 @@ public abstract class Interactables : MonoBehaviour, IInteractables
     public virtual void Start()
     {
         interactText = GetComponentInChildren<TextMeshProUGUI>();
-        interactText.enabled = false;
+        if (interactText != null)
+            interactText.enabled = false;
     }
 
     public void EnableInteractText()

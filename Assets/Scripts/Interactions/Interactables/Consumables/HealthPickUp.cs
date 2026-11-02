@@ -6,6 +6,12 @@ public class HealthPickUp : Consumable
 
     public override void Activate()
     {
-        _inventory._player.HealDamage(amountHealed);
+        if (!TryConsume(out var owner))
+            return;
+
+        var player = owner.GetComponent<Player>();
+        if (player != null)
+            player.HealDamage(amountHealed);
+        Destroy(gameObject);
     }
 }

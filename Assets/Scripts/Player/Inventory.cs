@@ -8,9 +8,10 @@ public class Inventory : MonoBehaviour
     public Consumable ActiveConsumable;
     public LightSourceItem ActiveLightSource;
     [SerializeField] List<Weapon> _weapons;
-    [SerializeField] List<Consumable> _consumable;
+    [SerializeField] List<Consumable> _consumable = new();
     [SerializeField] List<LightSourceItem> _lightSourceItem = new();
     [SerializeField] public AmmoUI ammoUI;
+    [SerializeField] private ConsumableUI consumableUI;
 
     [SerializeField] private Transform _hand;
     [SerializeField] private Transform _lightHand;
@@ -22,6 +23,36 @@ public class Inventory : MonoBehaviour
     private bool isPressed;
     
     public Player _player;
+    private void Start()
+    {
+        if (consumableUI == null && ammoUI != null)
+        {
+            var canvas = ammoUI.GetComponentInParent<Canvas>();
+            if (canvas != null)
+                consumableUI = canvas.GetComponentInChildren<ConsumableUI>(true);
+        }
+        RefreshConsumableUI();
+    }
+
+    private void RefreshConsumableUI()
+    {
+        if (consumableUI != null)
+            consumableUI.ChangeActiveConsumable(ActiveConsumable, CountConsumables(ActiveConsumable));
+    }
+
+    public int CountConsumables(Consumable item)
+    {
+        if (item == null)
+            return 0;
+
+        int count = 0;
+        foreach (var consumable in _consumable)
+        {
+            if (consumable != null && consumable.GetType() == item.GetType())
+                count++;
+        }
+        return count;
+    }
     public void AddWeapon(Weapon item)
     {
         if (_weapons.Count > 0) 
@@ -40,10 +71,15 @@ public class Inventory : MonoBehaviour
     
     public void AddItem(Consumable item)
     {
+        if (item == null || item.IsStored || _consumable.Contains(item))
+            return;
+
         _consumable.Add(item);
+        item.StoreIn(this);
         ActiveConsumable = item;
-        ActiveConsumable.gameObject.SetActive(true);
-        StatsManager.Instance.consumablesPickedUp += 1;
+        if (StatsManager.Instance != null)
+            StatsManager.Instance.consumablesPickedUp++;
+        RefreshConsumableUI();
     }
 
     public void AddItem(LightSourceItem item)
@@ -141,31 +177,33 @@ public class Inventory : MonoBehaviour
     
     public void NextItem()
     {
-        if (ActiveConsumable == null) return;
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) + 1) % _consumable.Count];
-        ActiveConsumable.gameObject.SetActive(true);
-        
+        SetItem(_consumable.IndexOf(ActiveConsumable) + 1);
     }
 
     public void LastItem()
     {
-        if (ActiveConsumable == null) return;
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) - 1) % _consumable.Count];
-        ActiveConsumable.gameObject.SetActive(true);
+        SetItem(_consumable.IndexOf(ActiveConsumable) - 1);
     }
 
     public void SetItem(int i)
     {
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[i % (_consumable.Count - 1)];
-        ActiveConsumable.gameObject.SetActive(true);
+        if (_consumable.Count == 0 || Time.timeScale <= 0f)
+            return;
+
+        ActiveConsumable = _consumable[(i % _consumable.Count + _consumable.Count) % _consumable.Count];
+        RefreshConsumableUI();
     }
 
     public void RemoveItem(Consumable item)
     {
-        _consumable.Remove(item);
+        int index = _consumable.IndexOf(item);
+        if (index < 0)
+            return;
+
+        _consumable.RemoveAt(index);
+        if (ActiveConsumable == item)
+            ActiveConsumable = _consumable.Count > 0 ? _consumable[index % _consumable.Count] : null;
+        RefreshConsumableUI();
     }
 
     void UpdateActiveLight()
