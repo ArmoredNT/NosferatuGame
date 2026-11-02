@@ -15,6 +15,7 @@ public class WaveManager : Singleton<WaveManager>
     {
         public GameObject enemyPrefab;
         [Min(0)] public float weight = 1f;
+        [Min(0)] public int minimumCount;
     }
 
     [Serializable]
@@ -79,10 +80,18 @@ public class WaveManager : Singleton<WaveManager>
         waveEnemies.Clear();
 
         int count = Mathf.Max(0, wave.enemyCount);
+        var guaranteedEnemies = new List<GameObject>();
+        foreach (var entry in wave.enemies)
+        {
+            if (entry.enemyPrefab == null)
+                continue;
+            for (int i = 0; i < entry.minimumCount && guaranteedEnemies.Count < count; i++)
+                guaranteedEnemies.Add(entry.enemyPrefab);
+        }
 
         for (int i = 0; i < count; i++)
         {
-            GameObject enemy = GetRandomEnemy(wave.enemies);
+            GameObject enemy = i < guaranteedEnemies.Count ? guaranteedEnemies[i] : GetRandomEnemy(wave.enemies);
 
             if (enemy != null && !SpawnEnemy(enemy))
             {

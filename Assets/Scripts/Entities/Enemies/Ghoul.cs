@@ -20,6 +20,9 @@ public class Ghoul : EnemyBaseV2
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2.5f;
 
+    [Header("Regeneration")]
+    [SerializeField, Min(0f)] private float healthRegenPerSecond = 1f;
+
     [Header("Boids")]
     [SerializeField] private float neighbourRadius = 4f;
     [SerializeField] private float separationRadius = 1.5f;
@@ -57,9 +60,23 @@ public class Ghoul : EnemyBaseV2
     private float nextLungeCheck;
 
     private Vector3 wanderPosition;
+    private float regenerationProgress;
+
+    private float LightSpeedMultiplier => isLit ? 0.5f : 1f;
     
     private void Update()
     {
+        if (hasDied)
+            return;
+
+        if (shouldDie)
+        {
+            Die();
+            return;
+        }
+
+        RegenerateHealth();
+
         if (target == null)
             return;
 
@@ -78,15 +95,28 @@ public class Ghoul : EnemyBaseV2
                 break;
         }
 
-        if (shouldDie)
+    }
+
+    private void RegenerateHealth()
+    {
+        if (isLit || currentHealth <= 0 || currentHealth >= maxHealth)
         {
-            Die();
+            regenerationProgress = 0f;
+            return;
+        }
+
+        regenerationProgress += healthRegenPerSecond * Time.deltaTime;
+        int recoveredHealth = Mathf.FloorToInt(regenerationProgress);
+        if (recoveredHealth > 0)
+        {
+            currentHealth = Mathf.Min(maxHealth, currentHealth + recoveredHealth);
+            regenerationProgress -= recoveredHealth;
         }
     }
     
     private void UpdateChase()
     {
-        agent.speed = moveSpeed;
+        agent.speed = moveSpeed * LightSpeedMultiplier;
 
         float distance = DistanceToTarget();
 
@@ -260,6 +290,9 @@ public class Ghoul : EnemyBaseV2
     
     private bool TryLunge(float distance)
     {
+        if (isLit)
+            return false;
+
         if (Time.time < nextLungeCheck)
             return false;
 
@@ -293,12 +326,12 @@ public class Ghoul : EnemyBaseV2
         float timer = 0f;
         bool hitPlayer = false;
 
-        while (timer < lungeDuration)
+        while (timer < lungeDuration && !isLit)
         {
             timer += Time.deltaTime;
 
             agent.Move(
-                direction * (lungeSpeed * Time.deltaTime)
+                direction * (lungeSpeed * LightSpeedMultiplier * Time.deltaTime)
             );
 
             if (!hitPlayer &&
@@ -341,14 +374,14 @@ public class Ghoul : EnemyBaseV2
 
         yield return new WaitForSeconds(stumbleDuration);
 
-        agent.speed = moveSpeed;
+        agent.speed = moveSpeed * LightSpeedMultiplier;
         state = State.Chasing;
     }
 
     private void UpdateStumble()
     {
         agent.speed =
-            moveSpeed * stumbleSpeedMultiplier;
+            moveSpeed * stumbleSpeedMultiplier * LightSpeedMultiplier;
 
         agent.SetDestination(target.position);
     }
@@ -382,7 +415,7 @@ public class Ghoul : EnemyBaseV2
 
     private void UpdateWander()
     {
-        agent.speed = moveSpeed * 0.7f;
+        agent.speed = moveSpeed * 0.7f * LightSpeedMultiplier;
 
         if (!agent.pathPending &&
             agent.remainingDistance < 1f)
@@ -412,6 +445,10 @@ public class Ghoul : EnemyBaseV2
 
     public override void TakeDamage(int damage)
     {
+        if (hasDied)
+            return;
+
+        regenerationProgress = 0f;
         currentHealth -= damage;
         StatsManager.Instance.damageDealt += damage;
         if (currentHealth <= 0f)

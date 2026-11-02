@@ -49,21 +49,30 @@ MonoBehaviour:
     spawnInterval: 1.5
     enemies:
     - enemyPrefab: {fileID: 5218273242694160717, guid: 7aeb0e91cf81af247895aecb3d4f2cb9, type: 3}
+      weight: 2
+    - enemyPrefab: {fileID: 1000, guid: 2fe827c107314781a944aee069862543, type: 3}
       weight: 1
+      minimumCount: 1
     specialEnemy: {fileID: 0}
     specialSpawnThreshold: 50
   - enemyCount: 10
     spawnInterval: 1.2
     enemies:
     - enemyPrefab: {fileID: 5218273242694160717, guid: 7aeb0e91cf81af247895aecb3d4f2cb9, type: 3}
+      weight: 2
+    - enemyPrefab: {fileID: 1000, guid: 2fe827c107314781a944aee069862543, type: 3}
       weight: 1
+      minimumCount: 1
     specialEnemy: {fileID: 0}
     specialSpawnThreshold: 50
   - enemyCount: 14
     spawnInterval: 1
     enemies:
     - enemyPrefab: {fileID: 5218273242694160717, guid: 7aeb0e91cf81af247895aecb3d4f2cb9, type: 3}
+      weight: 2
+    - enemyPrefab: {fileID: 1000, guid: 2fe827c107314781a944aee069862543, type: 3}
       weight: 1
+      minimumCount: 1
     specialEnemy: {fileID: 0}
     specialSpawnThreshold: 50
   timeBetweenWaves: 5

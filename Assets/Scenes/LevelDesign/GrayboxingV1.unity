@@ -19000,6 +19000,63 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.095608875, y: 0.049842536, z: 0.18368047}
   m_Center: {x: -0.00000047683716, y: -0.00000023841858, z: 0.08184023}
+--- !u!1001 &792377216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5218273242694160717, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_Name
+      value: Rat (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.687206
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.000000081643634
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.056238
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137480391651007996, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b2ae4b5bb1b4436687b6383ebd352a79, type: 3}
 --- !u!4 &793852842 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2363b2a78a3fd144bbfd44561612a9e9, type: 3}
@@ -24123,6 +24180,10 @@ PrefabInstance:
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 948435737}
+    - target: {fileID: 2789639426182385269, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
+      propertyPath: waves.Array.data[0].enemies.Array.data[1].weight
+      value: 1.87
+      objectReference: {fileID: 0}
     - target: {fileID: 4952733057347172235, guid: a04ac8b2b3d9cb3478f59e9846de45f9, type: 3}
       propertyPath: m_Name
       value: WaveManager
@@ -42407,6 +42468,63 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.006121123, y: 0.007968328, z: 0.0017430305}
   m_Center: {x: 0, y: 0.003984164, z: 0}
+--- !u!1001 &1581487176
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.2594604
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.038772862
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.132727
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
+      propertyPath: m_Name
+      value: Rat
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bcc2e36c8240e1c4b9eb32fcc02c082c, type: 3}
 --- !u!1001 &1584417757
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59399,6 +59517,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -59896,6 +60015,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -60091,6 +60211,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -60878,6 +60999,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -62154,6 +62276,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -62908,6 +63031,7 @@ MonoBehaviour:
   isLit: 0
   shouldDie: 0
   moveSpeed: 2.5
+  healthRegenPerSecond: 1
   neighbourRadius: 4
   separationRadius: 1.5
   cohesionWeight: 0.8
@@ -63186,3 +63310,5 @@ SceneRoots:
   - {fileID: 262684795}
   - {fileID: 2109514382}
   - {fileID: 900002101}
+  - {fileID: 1581487176}
+  - {fileID: 792377216}
