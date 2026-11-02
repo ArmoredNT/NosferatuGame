@@ -44637,6 +44637,10 @@ MonoBehaviour:
   offset: {x: 0, y: 16.1, z: -8.79}
   followSmoothTime: 0.2
   fixedRotationEuler: {x: 60, y: 0, z: 0}
+  enableMousePan: 1
+  maxMousePanDistance: 3.5
+  mousePanDeadZone: 0.25
+  mousePanSmoothTime: 0.2
   shakeDampingSpeed: 8
   shakeTest: 0
 --- !u!114 &1694161417
