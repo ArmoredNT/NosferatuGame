@@ -7,14 +7,17 @@ public abstract class Effect : MonoBehaviour
     
     void OnEnable()
     {
-        EffectManager.Instance.AddEffect(this);
+        if (EffectManager.Instance != null)
+            EffectManager.Instance.AddEffect(this);
     }
     void OnDisable()
     {
-        EffectManager.Instance.RemoveEffect(this);
+        if (EffectManager.Instance != null)
+            EffectManager.Instance.RemoveEffect(this);
     }
     void OnDestroy()
     {
-        EffectManager.Instance.RemoveEffect(this);
+        if (EffectManager.Instance != null)
+            EffectManager.Instance.RemoveEffect(this);
     }
 }

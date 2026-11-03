@@ -61,6 +61,15 @@ public class Ghoul : EnemyBaseV2
 
     private Vector3 wanderPosition;
     private float regenerationProgress;
+    private float nextMovementUpdate;
+    private readonly Collider[] neighbourHits = new Collider[128];
+    private readonly HashSet<Ghoul> neighbours = new();
+
+    protected override void Start()
+    {
+        base.Start();
+        nextMovementUpdate = Time.time + Random.Range(0f, 0.15f);
+    }
 
     private float LightSpeedMultiplier => isLit ? 0.5f : 1f;
     
@@ -77,7 +86,7 @@ public class Ghoul : EnemyBaseV2
 
         RegenerateHealth();
 
-        if (target == null)
+        if (target == null || Time.timeScale <= 0f || !agent.isOnNavMesh)
             return;
 
         switch (state)
@@ -140,12 +149,13 @@ public class Ghoul : EnemyBaseV2
     
     private void MoveUsingBoids()
     {
+        if (Time.time < nextMovementUpdate)
+            return;
+        nextMovementUpdate = Time.time + 0.15f;
         Vector3 playerDirection =
             (target.position - transform.position).normalized;
 
-        Vector3 separation = CalculateSeparation();
-        Vector3 cohesion = CalculateCohesion();
-        Vector3 alignment = CalculateAlignment();
+        CalculateBoids(out Vector3 separation, out Vector3 cohesion, out Vector3 alignment);
 
         Vector3 desiredDirection =
             playerDirection +
@@ -177,89 +187,36 @@ public class Ghoul : EnemyBaseV2
         }
     }
 
-    private List<Ghoul> GetNeighbours()
+    private void CalculateBoids(out Vector3 separation, out Vector3 cohesion, out Vector3 alignment)
     {
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position,
-            neighbourRadius,
-            ghoulLayer
-        );
-
-        List<Ghoul> neighbours = new();
-
-        foreach (Collider hit in hits)
+        separation = Vector3.zero;
+        cohesion = Vector3.zero;
+        alignment = Vector3.zero;
+        neighbours.Clear();
+        Vector3 position = transform.position;
+        int count = Physics.OverlapSphereNonAlloc(position, neighbourRadius, neighbourHits, ghoulLayer);
+        for (int i = 0; i < count; i++)
         {
-            Ghoul ghoul = hit.GetComponent<Ghoul>();
-
-            if (ghoul != null && ghoul != this)
-                neighbours.Add(ghoul);
-        }
-
-        return neighbours;
-    }
-
-    private Vector3 CalculateSeparation()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        Vector3 force = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
-        {
-            float distance = Vector3.Distance(
-                transform.position,
-                ghoul.transform.position
-            );
-
-            if (distance > separationRadius)
+            var ghoul = neighbourHits[i].GetComponentInParent<Ghoul>();
+            neighbourHits[i] = null;
+            if (ghoul == null || ghoul == this || ghoul.hasDied || !neighbours.Add(ghoul))
                 continue;
-
-            Vector3 away =
-                transform.position - ghoul.transform.position;
-            
-            force += away.normalized /
-                     Mathf.Max(distance, 0.1f);
+            Vector3 away = position - ghoul.transform.position;
+            float distanceSquared = away.sqrMagnitude;
+            if (distanceSquared <= separationRadius * separationRadius && distanceSquared > 0f)
+            {
+                float distance = Mathf.Sqrt(distanceSquared);
+                separation += away / (distance * Mathf.Max(distance, 0.1f));
+            }
+            cohesion += ghoul.transform.position;
+            alignment += ghoul.agent.velocity;
         }
-
-        return force;
-    }
-
-    private Vector3 CalculateCohesion()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        if (neighbours.Count == 0)
-            return Vector3.zero;
-
-        Vector3 centre = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
-            centre += ghoul.transform.position;
-
-        centre /= neighbours.Count;
-
-        return (centre - transform.position).normalized;
-    }
-
-    private Vector3 CalculateAlignment()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        if (neighbours.Count == 0)
-            return Vector3.zero;
-
-        Vector3 averageVelocity = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
+        if (neighbours.Count > 0)
         {
-            averageVelocity += ghoul.agent.velocity;
+            cohesion = (cohesion / neighbours.Count - position).normalized;
+            alignment.Normalize();
         }
-
-        averageVelocity /= neighbours.Count;
-
-        return averageVelocity.normalized;
     }
-    
     private void TryAttack()
     {
         if (!CanAttack())
@@ -383,7 +340,11 @@ public class Ghoul : EnemyBaseV2
         agent.speed =
             moveSpeed * stumbleSpeedMultiplier * LightSpeedMultiplier;
 
-        agent.SetDestination(target.position);
+        if (Time.time >= nextMovementUpdate)
+        {
+            nextMovementUpdate = Time.time + 0.15f;
+            agent.SetDestination(target.position);
+        }
     }
     
     private bool TryLoseTarget()

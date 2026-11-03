@@ -22,6 +22,7 @@ public class Rat : EnemyBaseV2
     private void OnEnable()
     {
         swarm.Add(this);
+        nextRepathTime = Time.time + Random.Range(0f, Mathf.Max(0.02f, repathInterval));
     }
 
     private void OnDisable()
@@ -72,15 +73,18 @@ public class Rat : EnemyBaseV2
 
             Vector3 away = transform.position - rat.transform.position;
             away.y = 0f;
-            float distance = away.magnitude;
-            if (distance > neighbourRadius)
+            float distanceSquared = away.sqrMagnitude;
+            if (distanceSquared > neighbourRadius * neighbourRadius)
                 continue;
 
             center += rat.transform.position;
             alignment += rat.agent.velocity;
             neighbours++;
-            if (distance < separationRadius)
-                separation += away.normalized / Mathf.Max(distance, 0.1f);
+            if (distanceSquared < separationRadius * separationRadius && distanceSquared > 0f)
+            {
+                float distance = Mathf.Sqrt(distanceSquared);
+                separation += away / (distance * Mathf.Max(distance, 0.1f));
+            }
         }
 
         Vector3 steering = toTarget.normalized + separation * 1.5f;

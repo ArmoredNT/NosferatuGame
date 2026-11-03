@@ -58932,7 +58932,7 @@ MonoBehaviour:
   maxAmmo: 7
   reloadTime: 1
   range: 100
-  bulletRadius: 0.5
+  bulletRadius: 0.11
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 0

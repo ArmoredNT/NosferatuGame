@@ -50,15 +50,20 @@ public class BloodhoundPack : PackBase
 
     private void ChooseNextAttacker()
     {
-        List<Bloodhound> available = members.FindAll(
-            x => x != null && x != currentAttacker
-        );
-
-        if (available.Count == 0)
-            available = members;
-
-        Bloodhound next =
-            available[Random.Range(0, available.Count)];
+        Bloodhound next = null;
+        int available = 0;
+        foreach (var member in members)
+        {
+            if (member == null || member == currentAttacker)
+                continue;
+            available++;
+            if (Random.Range(0, available) == 0)
+                next = member;
+        }
+        if (next == null)
+            next = currentAttacker;
+        if (next == null)
+            return;
 
         currentAttacker = next;
         currentAttacker.BeginAttackRun();
