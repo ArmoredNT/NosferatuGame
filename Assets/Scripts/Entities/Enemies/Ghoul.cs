@@ -14,6 +14,9 @@ public class Ghoul : EnemyBaseV2
         Attacking
     }
 
+    [Header("SELF DESTRUCT")] 
+    [SerializeField] private bool shouldDie;
+
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2.5f;
 
@@ -73,6 +76,11 @@ public class Ghoul : EnemyBaseV2
             case State.Stumbling:
                 UpdateStumble();
                 break;
+        }
+
+        if (shouldDie)
+        {
+            Die();
         }
     }
     
@@ -412,12 +420,13 @@ public class Ghoul : EnemyBaseV2
 
     public override void Die()
     {
-        Destroy(gameObject);
+        WaveManager.Instance.EnemyDied();
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
         //state = EnemyState.Dead;
         //agent.isStopped = true;
        // EnemySlotManager.Instance.ReleaseSlot(this);
         //EnemyPool.Instance.Release(this);
+        Destroy(gameObject);
     }
 }

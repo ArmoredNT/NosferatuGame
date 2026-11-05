@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class LightSourceItem : Interactables
@@ -10,15 +12,39 @@ public abstract class LightSourceItem : Interactables
     float currentFuel;
     
     [Header("Scan")]
-    [SerializeField] private float lightRadius;    
+    [SerializeField] private float radius = 8f;
     [SerializeField] private LayerMask targetLayers;
     [SerializeField] private QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Collide;
     
+    [SerializeField] private int maxColliders = 30;
+    [SerializeField] private float scanInterval = 0.2f;
+
     private Collider[] _hits;
+
+    private HashSet<EnemyBaseV2> _previous = new();
+    private HashSet<EnemyBaseV2> _currents = new();
+
+    private float _timer;
+    
+    //[SerializeField] private Light light;
+    [SerializeField] private GameObject light;
 
     void Start()
     {
         currentFuel = maxFuel;
+        hasFuel = true;
+        light.gameObject.SetActive(false);
+        _hits = new Collider[maxColliders];
+    }
+
+    void Update()
+    {
+        _timer += Time.deltaTime;
+        if (_timer >= scanInterval)
+        {
+            _timer = 0f;
+            if (isLit) Scan();
+        }
     }
 
     public override void Interact(GameObject origin)
@@ -41,10 +67,14 @@ public abstract class LightSourceItem : Interactables
     void TryLightItem()
     {
         if (hasFuel && !isLit)
+        {
             isLit = true;
+            light.gameObject.SetActive(true);
+        }
         else
         {
             isLit = false;
+            
         }
     }
 
@@ -57,6 +87,7 @@ public abstract class LightSourceItem : Interactables
     public void ExtinguishLight()
     {
         isLit = false;
+        light.gameObject.SetActive(false);
     }
 
     private void LightScan()
@@ -71,43 +102,53 @@ public abstract class LightSourceItem : Interactables
         }
     }
 
-    void Scan()
+    private void Scan()
     {
+        _currents.Clear();
+        
         int hitCount = Physics.OverlapSphereNonAlloc(
             transform.position,
-            lightRadius,
+            radius,
             _hits,
             targetLayers,
             triggerInteraction
         );
-        
-        IInteractables closest = null;
-        float closestDist = float.MaxValue;
-        
+
         for (int i = 0; i < hitCount; i++)
         {
+            
             Collider col = _hits[i];
             if (col == null)
                 continue;
             
-            if (col.transform.root == transform.root)
-                continue;
+            //if (col.transform.root == transform.root)
+                //continue;
 
-            GameObject targetObject = col.attachedRigidbody != null
-                ? col.attachedRigidbody.gameObject : col.gameObject;
+            GameObject targetObject = col.attachedRigidbody != null ? col.attachedRigidbody.gameObject : col.gameObject;
             
-            
-
-            if (targetObject.TryGetComponent<IInteractables>(out var target))
+            if (targetObject.TryGetComponent<EnemyBaseV2>(out var target))
             {
-                //return target;
-                if (Vector3.Distance(transform.position, targetObject.transform.position) < closestDist)
+                if (!_previous.Contains(target))
                 {
-                    closest = target;
-                    closestDist = Vector3.Distance(transform.position, targetObject.transform.position);
+                    target.SetIsLit(true);
                 }
+                
+                _currents.Add(target);
+                
             }
-            
         }
+     
+        foreach (var target in _previous)
+        {
+            
+            if (!_currents.Contains(target))
+            {
+                target.SetIsLit(false);
+            }
+        }
+        
+        _previous.Clear();
+        
+        (_previous, _currents) = (_currents, _previous);
     }
 }

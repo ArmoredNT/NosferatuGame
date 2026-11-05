@@ -11,6 +11,8 @@ public class Bloodhound : EnemyBaseV2
         Recovering
     }
 
+    [Header("DON'T PUSH")] [SerializeField] bool shouldExplode;
+    
     [Header("Pack")]
     [SerializeField] private BloodhoundPack pack;
 
@@ -53,6 +55,7 @@ public class Bloodhound : EnemyBaseV2
 
     public override void Die()
     {
+        pack.Unregister(this);
         Destroy(gameObject);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
@@ -70,6 +73,7 @@ public class Bloodhound : EnemyBaseV2
 
     private void Update()
     {
+        if (shouldExplode) Die();
         if (target == null)
             return;
 
@@ -87,6 +91,8 @@ public class Bloodhound : EnemyBaseV2
                 CirclePlayer();
                 break;
         }
+
+        if (isLit) shouldExplode = true;
     }
 
     private void CirclePlayer()
@@ -102,11 +108,7 @@ public class Bloodhound : EnemyBaseV2
 
         float radians = circleAngle * Mathf.Deg2Rad;
 
-        Vector3 offset = new Vector3(
-            Mathf.Cos(radians),
-            0,
-            Mathf.Sin(radians)
-        ) * circleRadius;
+        Vector3 offset = new Vector3(Mathf.Cos(radians), 0, Mathf.Sin(radians)) * circleRadius;
 
         Vector3 desiredPosition = target.position + offset;
 
@@ -144,8 +146,7 @@ public class Bloodhound : EnemyBaseV2
 
             agent.isStopped = true;
             FaceTarget();
-
-            // Trigger bite animation here.
+            
             // Animator.SetTrigger("Bite");
 
             DealDamage();
