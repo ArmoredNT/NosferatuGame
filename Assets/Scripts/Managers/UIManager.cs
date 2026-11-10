@@ -5,6 +5,7 @@ public class UIManager : Singleton<UIManager>
     
     MenuUI menuUI;
     private bool isEnding;
+    private static string lastGameplayScene = "GrayboxingV1";
     
     public void QuitGame()
     {
@@ -33,12 +34,18 @@ public class UIManager : Singleton<UIManager>
         FinishGame("WinScreen");
     }
 
+    public void ReplayLevel()
+    {
+        LoadScene(lastGameplayScene);
+    }
+
     private void FinishGame(string sceneName)
     {
         if (isEnding)
             return;
 
         isEnding = true;
+        lastGameplayScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         Time.timeScale = 0f;
         StartCoroutine(ShowEndScreen(sceneName));
     }
