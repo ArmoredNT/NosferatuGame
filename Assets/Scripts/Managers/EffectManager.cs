@@ -4,22 +4,32 @@ using UnityEngine;
 public class EffectManager : Singleton<EffectManager>
 {
     [SerializeField] List<Effect> effects = new();
-    void Start()
+    private float nextEffectUpdate;
+
+    private void Start()
     {
-        Time.fixedDeltaTime = 0.1f;
+        foreach (var effect in FindObjectsByType<Effect>(FindObjectsSortMode.None))
+            AddEffect(effect);
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        foreach (var e in effects)
+        if (Time.timeScale <= 0f || Time.time < nextEffectUpdate)
+            return;
+        nextEffectUpdate = Time.time + 0.1f;
+        for (int i = effects.Count - 1; i >= 0; i--)
         {
-            e.SyncedUpdate();
+            if (effects[i] == null)
+                effects.RemoveAt(i);
+            else
+                effects[i].SyncedUpdate();
         }
     }
 
     public void AddEffect(Effect effect)
     {
-        effects.Add(effect);
+        if (effect != null && !effects.Contains(effect))
+            effects.Add(effect);
     }
 
     public void RemoveEffect(Effect effect)

@@ -30,6 +30,7 @@ public class Bloodhound : EnemyBaseV2
 
     private float circleAngle;
     private float nextCircleUpdate;
+    private float nextAttackPathUpdate;
 
     private bool attackConnected;
 
@@ -40,6 +41,7 @@ public class Bloodhound : EnemyBaseV2
         base.Start();
 
         circleAngle = Random.Range(0f, 360f);
+        nextCircleUpdate = Time.time + Random.Range(0f, Mathf.Max(0.02f, circlePointUpdateRate));
 
         if (pack != null)
             pack.Register(this);
@@ -55,7 +57,13 @@ public class Bloodhound : EnemyBaseV2
 
     public override void Die()
     {
-        pack.Unregister(this);
+        if (hasDied)
+            return;
+        hasDied = true;
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.EnemyDied(this);
+        if (pack != null)
+            pack.Unregister(this);
         Destroy(gameObject);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
@@ -74,7 +82,7 @@ public class Bloodhound : EnemyBaseV2
     private void Update()
     {
         if (shouldExplode) Die();
-        if (target == null)
+        if (hasDied || target == null || Time.timeScale <= 0f || !agent.isOnNavMesh)
             return;
 
         switch (state)
@@ -130,13 +138,18 @@ public class Bloodhound : EnemyBaseV2
             return;
 
         attackConnected = false;
+        nextAttackPathUpdate = 0f;
         state = State.AttackRun;
     }
 
     private void AttackPlayer()
     {
         agent.speed = attackSpeed;
-        agent.SetDestination(target.position);
+        if (Time.time >= nextAttackPathUpdate)
+        {
+            nextAttackPathUpdate = Time.time + 0.15f;
+            agent.SetDestination(target.position);
+        }
 
         float distance = DistanceToTarget();
 

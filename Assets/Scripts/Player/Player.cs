@@ -12,6 +12,7 @@ public class Player : MonoBehaviour, IDamagable
     CameraFollow cameraFollow;
     
     private ActionMap input;
+    private bool isDead;
 
     private void Awake()
     {
@@ -34,8 +35,11 @@ public class Player : MonoBehaviour, IDamagable
 
     public void TakeDamage(int damage)
     {
+        if (isDead || damage <= 0)
+            return;
+
         CameraFollow.Instance.Shake(0.4f, damage * 4);
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0f, currentHealth - damage);
         StatsManager.Instance.damageTaken += damage;
         float percent = currentHealth / maxHealth;
         health.ChangeHealth(percent);
@@ -44,6 +48,9 @@ public class Player : MonoBehaviour, IDamagable
     
     public void HealDamage(int damage)
     {
+        if (isDead)
+            return;
+
         currentHealth += damage;
         if (currentHealth > maxHealth) currentHealth = maxHealth;
         //StatsManager.Instance.damageTaken += damage;
@@ -53,7 +60,12 @@ public class Player : MonoBehaviour, IDamagable
 
     public void Die()
     {
-        Time.timeScale = 0;
+        if (isDead)
+            return;
+
+        isDead = true;
+        input.Disable();
+        UIManager.Instance.EndGame();
     }
     
     private void OnEnable()
