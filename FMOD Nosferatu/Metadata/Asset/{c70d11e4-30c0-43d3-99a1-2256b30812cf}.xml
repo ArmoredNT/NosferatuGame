@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{c70d11e4-30c0-43d3-99a1-2256b30812cf}">
+		<property name="assetPath">
+			<value>SFX/Zombie/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
+		</relationship>
+	</object>
+</objects>
