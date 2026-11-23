@@ -4893,6 +4893,62 @@ Transform:
   - {fileID: 1788135149}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &710950000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 710950001}
+  - component: {fileID: 710950002}
+  m_Layer: 0
+  m_Name: Falling Leaves Weather
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &710950001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710950000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &710950002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710950000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afafce3af204429b252207f4fa471b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeafFallWeather
+  followTarget: {fileID: 1171841546}
+  leafMaterial: {fileID: 2100000, guid: 9f827934bc014f6a81a61902c3167fc9, type: 2}
+  leafTextures:
+  - {fileID: 2800000, guid: 708a5bd9b0d6d0047a8e1a4ae5b7ab62, type: 3}
+  - {fileID: 2800000, guid: da788cddd934d3446bec3d91b2b544a8, type: 3}
+  - {fileID: 2800000, guid: 9cebbeed5a6c7ac41a161921209416ba, type: 3}
+  - {fileID: 2800000, guid: 8d6a6a57635d90845bd5b13169ac1fa3, type: 3}
+  emissionSize: {x: 34, y: 2, z: 30}
+  emissionOffset: {x: 0, y: 8, z: 3}
+  leavesPerSecond: 4.9
+  leafSize: {x: 0.3, y: 0.6}
+  wind: {x: 2.02, y: -1.96, z: 0.25}
 --- !u!1001 &724502222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18445,3 +18501,4 @@ SceneRoots:
   - {fileID: 900002101}
   - {fileID: 1547772598}
   - {fileID: 933815595}
+  - {fileID: 710950001}
