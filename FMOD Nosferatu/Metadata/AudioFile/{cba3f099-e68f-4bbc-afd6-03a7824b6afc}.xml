@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{1c291df0-a276-4b48-843c-db45481af02e}">
+	<object class="AudioFile" id="{cba3f099-e68f-4bbc-afd6-03a7824b6afc}">
 		<property name="assetPath">
 			<value>SFX/Steps/Steps_4.mp3</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>44.0999985</value>
+			<value>48</value>
 		</property>
 		<property name="channelCount">
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>0.86204081632653062</value>
+			<value>1.032</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
