@@ -210,6 +210,15 @@
       },
       "hash": "c5e11877b8197add93ab23ea2a91a608c898bb9b"
     },
+    "com.unity.visualeffectgraph": {
+      "version": "17.3.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.shadergraph": "17.3.0",
+        "com.unity.render-pipelines.core": "17.3.0"
+      }
+    },
     "com.unity.visualscripting": {
       "version": "1.9.9",
       "depth": 0,
