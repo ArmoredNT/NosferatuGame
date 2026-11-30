@@ -21,6 +21,7 @@ public abstract class RangedWeapon : Weapon
 
     public override void Attack()
     {
+        GunshotAudio.Play();
         StatsManager.Instance.shotsFired += 1;
         foreach (var p in particles)
         {

@@ -15,6 +15,7 @@ public class WaveManager : Singleton<WaveManager>
     {
         public GameObject enemyPrefab;
         [Min(0)] public float weight = 1f;
+        [Min(0)] public int minimumCount;
     }
 
     [Serializable]
@@ -43,6 +44,8 @@ public class WaveManager : Singleton<WaveManager>
     private bool specialEnemySpawned;
     private bool isSpawning;
     private bool waveActive;
+    private bool allWavesCleared;
+    private readonly HashSet<EnemyBaseV2> waveEnemies = new();
 
     public int EnemiesAlive => enemiesAlive;
     public int CurrentWave => currentWaveIndex + 1;
@@ -59,7 +62,7 @@ public class WaveManager : Singleton<WaveManager>
 
     public void StartNextWave()
     {
-        if (waveActive || currentWaveIndex + 1 >= waves.Count)
+        if (waveActive || allWavesCleared || currentWaveIndex + 1 >= waves.Count)
             return;
 
         currentWaveIndex++;
@@ -74,19 +77,25 @@ public class WaveManager : Singleton<WaveManager>
         enemiesAlive = 0;
         enemiesSpawned = 0;
         specialEnemySpawned = false;
+        waveEnemies.Clear();
 
         int count = Mathf.Max(0, wave.enemyCount);
+        var guaranteedEnemies = new List<GameObject>();
+        foreach (var entry in wave.enemies)
+        {
+            if (entry.enemyPrefab == null)
+                continue;
+            for (int i = 0; i < entry.minimumCount && guaranteedEnemies.Count < count; i++)
+                guaranteedEnemies.Add(entry.enemyPrefab);
+        }
 
         for (int i = 0; i < count; i++)
         {
-            GameObject enemy = GetRandomEnemy(wave.enemies);
+            GameObject enemy = i < guaranteedEnemies.Count ? guaranteedEnemies[i] : GetRandomEnemy(wave.enemies);
 
-            if (enemy != null)
+            if (enemy != null && !SpawnEnemy(enemy))
             {
-                enemiesAlive++;
-                enemiesSpawned++;
-
-                SpawnEnemy(enemy);
+                i--;
             }
 
             yield return new WaitForSeconds(
@@ -127,12 +136,22 @@ public class WaveManager : Singleton<WaveManager>
         return null;
     }
 
-    private void SpawnEnemy(GameObject enemyPrefab)
+    private bool SpawnEnemy(GameObject enemyPrefab)
     {
         if (TryFindSpawnPoint(out Vector3 spawnPos))
         {
-            Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            GameObject spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            foreach (EnemyBaseV2 enemy in spawned.GetComponentsInChildren<EnemyBaseV2>())
+            {
+                if (target != null)
+                    enemy.target = target.transform;
+                waveEnemies.Add(enemy);
+                enemiesAlive++;
+                enemiesSpawned++;
+            }
+            return true;
         }
+        return false;
     }
     
     private bool TryFindSpawnPoint(out Vector3 result)
@@ -140,7 +159,11 @@ public class WaveManager : Singleton<WaveManager>
         for (int i = 0; i < 12; i++)
         {
             Vector2 circle = Random.insideUnitCircle.normalized * Random.Range(spawnRadiusMin, spawnRadiusMax);
-            Vector3 raw = spawnPoints[Random.Range(0, spawnPoints.Count)].position + new Vector3(circle.x, 0f, circle.y);
+            Transform spawnPoint = spawnPoints.Count > 0
+                ? spawnPoints[Random.Range(0, spawnPoints.Count)] : null;
+            Vector3 center = spawnPoint != null ? spawnPoint.position
+                : target != null ? target.transform.position : transform.position;
+            Vector3 raw = center + new Vector3(circle.x, 0f, circle.y);
 
             if (NavMesh.SamplePosition(raw, out NavMeshHit hit, 3f, NavMesh.AllAreas))
             {
@@ -153,9 +176,9 @@ public class WaveManager : Singleton<WaveManager>
         return false;
     }
 
-    public void EnemyDied()
+    public void EnemyDied(EnemyBaseV2 enemy)
     {
-        if (!waveActive || enemiesAlive <= 0)
+        if (!waveActive || !waveEnemies.Remove(enemy))
             return;
 
         enemiesAlive--;
@@ -179,15 +202,21 @@ public class WaveManager : Singleton<WaveManager>
             remainingPercentage <= wave.specialSpawnThreshold)
         {
             specialEnemySpawned = true;
-            enemiesAlive++;
-
             SpawnEnemy(wave.specialEnemy);
         }
 
         if (enemiesAlive <= 0)
         {
             waveActive = false;
-            StartCoroutine(NextWaveDelay());
+            if (currentWaveIndex + 1 >= waves.Count)
+            {
+                allWavesCleared = true;
+                UIManager.Instance.WinGame();
+            }
+            else
+            {
+                StartCoroutine(NextWaveDelay());
+            }
         }
     }
 
