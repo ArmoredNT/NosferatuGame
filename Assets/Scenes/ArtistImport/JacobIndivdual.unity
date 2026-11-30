@@ -348,7 +348,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &24210468
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8656,7 +8656,7 @@ TerrainCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_TerrainData: {fileID: 0}
+  m_TerrainData: {fileID: 15600000, guid: 421244cc3c6274c4fba62f4aff255fae, type: 2}
   m_EnableTreeColliders: 1
 --- !u!218 &1058083136
 Terrain:
@@ -8667,7 +8667,7 @@ Terrain:
   m_GameObject: {fileID: 1058083134}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 0}
+  m_TerrainData: {fileID: 15600000, guid: 421244cc3c6274c4fba62f4aff255fae, type: 2}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -8707,7 +8707,7 @@ Transform:
   m_GameObject: {fileID: 1058083134}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -278.10004, y: -0.01666667, z: -212.27545}
+  m_LocalPosition: {x: 0, y: -0.01666667, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11940,7 +11940,7 @@ PrefabInstance:
     - target: {fileID: -305091885687274788, guid: ca2275b7b9934044cb9ae2a2a5bca972, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ac48004c13a612b47a4f885adf4a35ed, type: 2}
+      objectReference: {fileID: 2100000, guid: 883a940c2d4501e4080c600e934b6e77, type: 2}
     - target: {fileID: 919132149155446097, guid: ca2275b7b9934044cb9ae2a2a5bca972, type: 3}
       propertyPath: m_Name
       value: Shack
@@ -11948,11 +11948,11 @@ PrefabInstance:
     - target: {fileID: 2205977116707658694, guid: ca2275b7b9934044cb9ae2a2a5bca972, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ac48004c13a612b47a4f885adf4a35ed, type: 2}
+      objectReference: {fileID: 2100000, guid: 883a940c2d4501e4080c600e934b6e77, type: 2}
     - target: {fileID: 7876389119019893123, guid: ca2275b7b9934044cb9ae2a2a5bca972, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ac48004c13a612b47a4f885adf4a35ed, type: 2}
+      objectReference: {fileID: 2100000, guid: 883a940c2d4501e4080c600e934b6e77, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
