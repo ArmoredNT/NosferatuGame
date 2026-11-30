@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,11 +8,13 @@ public class Inventory : MonoBehaviour
     public Consumable ActiveConsumable;
     public LightSourceItem ActiveLightSource;
     [SerializeField] List<Weapon> _weapons;
-    [SerializeField] List<Consumable> _consumable;
-    [SerializeField] List<LightSourceItem> _lightSourceItem;
+    [SerializeField] List<Consumable> _consumable = new();
+    [SerializeField] List<LightSourceItem> _lightSourceItem = new();
     [SerializeField] public AmmoUI ammoUI;
+    [SerializeField] private ConsumableUI consumableUI;
 
     [SerializeField] private Transform _hand;
+    [SerializeField] private Transform _lightHand;
     [SerializeField] private Transform _lookPoint;
     
     [SerializeField] private float holdTime = 0.5f;
@@ -23,6 +23,36 @@ public class Inventory : MonoBehaviour
     private bool isPressed;
     
     public Player _player;
+    private void Start()
+    {
+        if (consumableUI == null && ammoUI != null)
+        {
+            var canvas = ammoUI.GetComponentInParent<Canvas>();
+            if (canvas != null)
+                consumableUI = canvas.GetComponentInChildren<ConsumableUI>(true);
+        }
+        RefreshConsumableUI();
+    }
+
+    private void RefreshConsumableUI()
+    {
+        if (consumableUI != null)
+            consumableUI.ChangeActiveConsumable(ActiveConsumable, CountConsumables(ActiveConsumable));
+    }
+
+    public int CountConsumables(Consumable item)
+    {
+        if (item == null)
+            return 0;
+
+        int count = 0;
+        foreach (var consumable in _consumable)
+        {
+            if (consumable != null && consumable.GetType() == item.GetType())
+                count++;
+        }
+        return count;
+    }
     public void AddWeapon(Weapon item)
     {
         if (_weapons.Count > 0) 
@@ -41,17 +71,41 @@ public class Inventory : MonoBehaviour
     
     public void AddItem(Consumable item)
     {
+        if (item == null || item.IsStored || _consumable.Contains(item))
+            return;
+
         _consumable.Add(item);
+        item.StoreIn(this);
         ActiveConsumable = item;
-        ActiveConsumable.gameObject.SetActive(true);
-        StatsManager.Instance.consumablesPickedUp += 1;
+        if (StatsManager.Instance != null)
+            StatsManager.Instance.consumablesPickedUp++;
+        RefreshConsumableUI();
     }
 
     public void AddItem(LightSourceItem item)
     {
+        if (item == null || _lightSourceItem.Contains(item))
+            return;
+
+        if (ActiveLightSource != null)
+            ActiveLightSource.gameObject.SetActive(false);
+
         _lightSourceItem.Add(item);
         ActiveLightSource = item;
-        ActiveConsumable.gameObject.SetActive(true);
+        item.DisableInteractText();
+
+        Transform hand = _lightHand != null ? _lightHand : _hand;
+        if (hand == null)
+            hand = transform;
+
+        item.transform.SetParent(hand, false);
+        item.transform.localPosition = Vector3.zero;
+        item.transform.localRotation = Quaternion.identity;
+
+        if (item is HandheldLightSource handheldLight)
+            handheldLight.Equip();
+
+        item.gameObject.SetActive(true);
     }
 
     public void UseActiveWeapon()
@@ -123,37 +177,39 @@ public class Inventory : MonoBehaviour
     
     public void NextItem()
     {
-        if (ActiveConsumable == null) return;
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) + 1) % _consumable.Count];
-        ActiveConsumable.gameObject.SetActive(true);
-        
+        SetItem(_consumable.IndexOf(ActiveConsumable) + 1);
     }
 
     public void LastItem()
     {
-        if (ActiveConsumable == null) return;
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[(_consumable.IndexOf(ActiveConsumable) - 1) % _consumable.Count];
-        ActiveConsumable.gameObject.SetActive(true);
+        SetItem(_consumable.IndexOf(ActiveConsumable) - 1);
     }
 
     public void SetItem(int i)
     {
-        ActiveConsumable.gameObject.SetActive(false);
-        ActiveConsumable = _consumable[i % (_consumable.Count - 1)];
-        ActiveConsumable.gameObject.SetActive(true);
+        if (_consumable.Count == 0 || Time.timeScale <= 0f)
+            return;
+
+        ActiveConsumable = _consumable[(i % _consumable.Count + _consumable.Count) % _consumable.Count];
+        RefreshConsumableUI();
     }
 
     public void RemoveItem(Consumable item)
     {
-        _consumable.Remove(item);
+        int index = _consumable.IndexOf(item);
+        if (index < 0)
+            return;
+
+        _consumable.RemoveAt(index);
+        if (ActiveConsumable == item)
+            ActiveConsumable = _consumable.Count > 0 ? _consumable[index % _consumable.Count] : null;
+        RefreshConsumableUI();
     }
 
     void UpdateActiveLight()
     {
-        print("tap");
-        ActiveLightSource.FlipLight();
+        if (ActiveLightSource != null && Time.timeScale > 0f)
+            ActiveLightSource.FlipLight();
     }
 
     void UpdateClosestLight()
@@ -163,6 +219,9 @@ public class Inventory : MonoBehaviour
     
     public void InteractPressed()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         pressTime = Time.time;
         isPressed = true;
     }
@@ -170,6 +229,10 @@ public class Inventory : MonoBehaviour
     public void InteractReleased()
     {
         if (!isPressed)
+            return;
+
+        isPressed = false;
+        if (Time.timeScale <= 0f)
             return;
 
         float duration = Time.time - pressTime;

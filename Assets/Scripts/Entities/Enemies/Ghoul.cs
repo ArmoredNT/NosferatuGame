@@ -20,6 +20,9 @@ public class Ghoul : EnemyBaseV2
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2.5f;
 
+    [Header("Regeneration")]
+    [SerializeField, Min(0f)] private float healthRegenPerSecond = 1f;
+
     [Header("Boids")]
     [SerializeField] private float neighbourRadius = 4f;
     [SerializeField] private float separationRadius = 1.5f;
@@ -57,10 +60,33 @@ public class Ghoul : EnemyBaseV2
     private float nextLungeCheck;
 
     private Vector3 wanderPosition;
+    private float regenerationProgress;
+    private float nextMovementUpdate;
+    private readonly Collider[] neighbourHits = new Collider[128];
+    private readonly HashSet<Ghoul> neighbours = new();
+
+    protected override void Start()
+    {
+        base.Start();
+        nextMovementUpdate = Time.time + Random.Range(0f, 0.15f);
+    }
+
+    private float LightSpeedMultiplier => isLit ? 0.5f : 1f;
     
     private void Update()
     {
-        if (target == null)
+        if (hasDied)
+            return;
+
+        if (shouldDie)
+        {
+            Die();
+            return;
+        }
+
+        RegenerateHealth();
+
+        if (target == null || Time.timeScale <= 0f || !agent.isOnNavMesh)
             return;
 
         switch (state)
@@ -78,15 +104,28 @@ public class Ghoul : EnemyBaseV2
                 break;
         }
 
-        if (shouldDie)
+    }
+
+    private void RegenerateHealth()
+    {
+        if (isLit || currentHealth <= 0 || currentHealth >= maxHealth)
         {
-            Die();
+            regenerationProgress = 0f;
+            return;
+        }
+
+        regenerationProgress += healthRegenPerSecond * Time.deltaTime;
+        int recoveredHealth = Mathf.FloorToInt(regenerationProgress);
+        if (recoveredHealth > 0)
+        {
+            currentHealth = Mathf.Min(maxHealth, currentHealth + recoveredHealth);
+            regenerationProgress -= recoveredHealth;
         }
     }
     
     private void UpdateChase()
     {
-        agent.speed = moveSpeed;
+        agent.speed = moveSpeed * LightSpeedMultiplier;
 
         float distance = DistanceToTarget();
 
@@ -110,12 +149,13 @@ public class Ghoul : EnemyBaseV2
     
     private void MoveUsingBoids()
     {
+        if (Time.time < nextMovementUpdate)
+            return;
+        nextMovementUpdate = Time.time + 0.15f;
         Vector3 playerDirection =
             (target.position - transform.position).normalized;
 
-        Vector3 separation = CalculateSeparation();
-        Vector3 cohesion = CalculateCohesion();
-        Vector3 alignment = CalculateAlignment();
+        CalculateBoids(out Vector3 separation, out Vector3 cohesion, out Vector3 alignment);
 
         Vector3 desiredDirection =
             playerDirection +
@@ -147,89 +187,36 @@ public class Ghoul : EnemyBaseV2
         }
     }
 
-    private List<Ghoul> GetNeighbours()
+    private void CalculateBoids(out Vector3 separation, out Vector3 cohesion, out Vector3 alignment)
     {
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position,
-            neighbourRadius,
-            ghoulLayer
-        );
-
-        List<Ghoul> neighbours = new();
-
-        foreach (Collider hit in hits)
+        separation = Vector3.zero;
+        cohesion = Vector3.zero;
+        alignment = Vector3.zero;
+        neighbours.Clear();
+        Vector3 position = transform.position;
+        int count = Physics.OverlapSphereNonAlloc(position, neighbourRadius, neighbourHits, ghoulLayer);
+        for (int i = 0; i < count; i++)
         {
-            Ghoul ghoul = hit.GetComponent<Ghoul>();
-
-            if (ghoul != null && ghoul != this)
-                neighbours.Add(ghoul);
-        }
-
-        return neighbours;
-    }
-
-    private Vector3 CalculateSeparation()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        Vector3 force = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
-        {
-            float distance = Vector3.Distance(
-                transform.position,
-                ghoul.transform.position
-            );
-
-            if (distance > separationRadius)
+            var ghoul = neighbourHits[i].GetComponentInParent<Ghoul>();
+            neighbourHits[i] = null;
+            if (ghoul == null || ghoul == this || ghoul.hasDied || !neighbours.Add(ghoul))
                 continue;
-
-            Vector3 away =
-                transform.position - ghoul.transform.position;
-            
-            force += away.normalized /
-                     Mathf.Max(distance, 0.1f);
+            Vector3 away = position - ghoul.transform.position;
+            float distanceSquared = away.sqrMagnitude;
+            if (distanceSquared <= separationRadius * separationRadius && distanceSquared > 0f)
+            {
+                float distance = Mathf.Sqrt(distanceSquared);
+                separation += away / (distance * Mathf.Max(distance, 0.1f));
+            }
+            cohesion += ghoul.transform.position;
+            alignment += ghoul.agent.velocity;
         }
-
-        return force;
-    }
-
-    private Vector3 CalculateCohesion()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        if (neighbours.Count == 0)
-            return Vector3.zero;
-
-        Vector3 centre = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
-            centre += ghoul.transform.position;
-
-        centre /= neighbours.Count;
-
-        return (centre - transform.position).normalized;
-    }
-
-    private Vector3 CalculateAlignment()
-    {
-        List<Ghoul> neighbours = GetNeighbours();
-
-        if (neighbours.Count == 0)
-            return Vector3.zero;
-
-        Vector3 averageVelocity = Vector3.zero;
-
-        foreach (Ghoul ghoul in neighbours)
+        if (neighbours.Count > 0)
         {
-            averageVelocity += ghoul.agent.velocity;
+            cohesion = (cohesion / neighbours.Count - position).normalized;
+            alignment.Normalize();
         }
-
-        averageVelocity /= neighbours.Count;
-
-        return averageVelocity.normalized;
     }
-    
     private void TryAttack()
     {
         if (!CanAttack())
@@ -260,6 +247,9 @@ public class Ghoul : EnemyBaseV2
     
     private bool TryLunge(float distance)
     {
+        if (isLit)
+            return false;
+
         if (Time.time < nextLungeCheck)
             return false;
 
@@ -293,12 +283,12 @@ public class Ghoul : EnemyBaseV2
         float timer = 0f;
         bool hitPlayer = false;
 
-        while (timer < lungeDuration)
+        while (timer < lungeDuration && !isLit)
         {
             timer += Time.deltaTime;
 
             agent.Move(
-                direction * (lungeSpeed * Time.deltaTime)
+                direction * (lungeSpeed * LightSpeedMultiplier * Time.deltaTime)
             );
 
             if (!hitPlayer &&
@@ -341,16 +331,20 @@ public class Ghoul : EnemyBaseV2
 
         yield return new WaitForSeconds(stumbleDuration);
 
-        agent.speed = moveSpeed;
+        agent.speed = moveSpeed * LightSpeedMultiplier;
         state = State.Chasing;
     }
 
     private void UpdateStumble()
     {
         agent.speed =
-            moveSpeed * stumbleSpeedMultiplier;
+            moveSpeed * stumbleSpeedMultiplier * LightSpeedMultiplier;
 
-        agent.SetDestination(target.position);
+        if (Time.time >= nextMovementUpdate)
+        {
+            nextMovementUpdate = Time.time + 0.15f;
+            agent.SetDestination(target.position);
+        }
     }
     
     private bool TryLoseTarget()
@@ -382,7 +376,7 @@ public class Ghoul : EnemyBaseV2
 
     private void UpdateWander()
     {
-        agent.speed = moveSpeed * 0.7f;
+        agent.speed = moveSpeed * 0.7f * LightSpeedMultiplier;
 
         if (!agent.pathPending &&
             agent.remainingDistance < 1f)
@@ -412,6 +406,10 @@ public class Ghoul : EnemyBaseV2
 
     public override void TakeDamage(int damage)
     {
+        if (hasDied)
+            return;
+
+        regenerationProgress = 0f;
         currentHealth -= damage;
         StatsManager.Instance.damageDealt += damage;
         if (currentHealth <= 0f)
@@ -420,7 +418,11 @@ public class Ghoul : EnemyBaseV2
 
     public override void Die()
     {
-        WaveManager.Instance.EnemyDied();
+        if (hasDied)
+            return;
+        hasDied = true;
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.EnemyDied(this);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
         //state = EnemyState.Dead;
