@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{1c77448e-1507-4248-ab09-ef7d132a8cc9}">
+		<property name="assetPath">
+			<value>SFX/Damage/Damage_3.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>2.9257142857142857</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
+		</relationship>
+	</object>
+</objects>

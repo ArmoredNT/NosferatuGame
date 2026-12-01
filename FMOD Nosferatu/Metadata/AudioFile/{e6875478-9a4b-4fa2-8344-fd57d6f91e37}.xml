@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{e6875478-9a4b-4fa2-8344-fd57d6f91e37}">
+		<property name="assetPath">
+			<value>Ambiance/Wind.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>15.22938775510204</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
+		</relationship>
+	</object>
+</objects>
