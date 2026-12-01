@@ -4,6 +4,9 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
 {
+    private static readonly int Moving = Animator.StringToHash("Moving");
+    private static readonly int GroundSpeed = Animator.StringToHash("GroundSpeed");
+
     [Header("Health")]
     [SerializeField] protected int maxHealth;
     [SerializeField] protected int currentHealth;
@@ -20,6 +23,7 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
     [SerializeField] protected bool isLit = false;
 
     protected NavMeshAgent agent;
+    protected Animator enemyAnimator;
     protected float nextAttackTime;
     protected bool hasDied;
 
@@ -28,6 +32,14 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
         currentHealth = maxHealth;
         
         agent = GetComponent<NavMeshAgent>();
+        foreach (var animator in GetComponentsInChildren<Animator>())
+        {
+            if (animator.runtimeAnimatorController == null)
+                continue;
+
+            enemyAnimator = animator;
+            break;
+        }
     }
 
     protected virtual void Start()
@@ -44,6 +56,46 @@ public abstract class EnemyBaseV2 : MonoBehaviour, IDamagable
     protected bool CanAttack()
     {
         return Time.time >= nextAttackTime;
+    }
+
+    protected Vector3 UpdateLocomotionAnimation()
+    {
+        Vector3 velocity = agent.isOnNavMesh ? agent.velocity : Vector3.zero;
+        velocity.y = 0f;
+        bool moving = velocity.sqrMagnitude > 0.01f;
+        enemyAnimator.SetBool(Moving, moving);
+
+        // The clips' stride speeds are measured in model space.
+        float modelSpeed = enemyAnimator.transform.InverseTransformVector(velocity).magnitude;
+        enemyAnimator.SetFloat(GroundSpeed, modelSpeed);
+        return velocity;
+    }
+
+    protected AnimationClip FindDeathClip(int state, string clipName)
+    {
+        if (enemyAnimator == null || !enemyAnimator.isActiveAndEnabled ||
+            enemyAnimator.runtimeAnimatorController == null || !enemyAnimator.HasState(0, state))
+            return null;
+
+        foreach (var clip in enemyAnimator.runtimeAnimatorController.animationClips)
+        {
+            if (clip.name == clipName)
+                return clip;
+        }
+
+        return null;
+    }
+
+    protected void DisableDeathInteractions()
+    {
+        agent.enabled = false;
+        foreach (var hitbox in GetComponentsInChildren<Collider>())
+            hitbox.enabled = false;
+    }
+
+    protected void PlayDeathVisuals(float delay, float duration)
+    {
+        gameObject.AddComponent<EnemyDeathVisuals>().Begin(delay, duration);
     }
 
     protected void StartAttackCooldown()

@@ -49,44 +49,25 @@ public class ShotgunTest : RangedWeapon
     void Shoot()
     {
         CameraFollow.Instance.Shake(cameraShakeDuration, cameraShakeStrength);
-        Transform shotTransform = firePoint != null ? firePoint : transform;
-        Vector3 origin = shotTransform.position;
+        // Start the hit check at the grip so a target touching the muzzle can still be hit.
+        Vector3 origin = transform.position;
+        Vector3 direction = GetShotDirection(origin, firePoint);
+        Quaternion aimRotation = Quaternion.LookRotation(direction);
         LayerMask hitMask = obstacleLayers | targetLayers;
 
-        Dictionary<IDamagable, HitData> hitResults = new Dictionary<IDamagable, HitData>();
+        var damageByTarget = new Dictionary<IDamagable, int>();
 
         for (int i = 0; i < pelletCount; i++)
         {
-            Vector3 pelletDirection = GetSpreadDirection(LookPoint, spreadAngle.x, spreadAngle.y, spreadAngle.z);
+            Vector3 pelletDirection = i == 0 ? direction : GetSpreadDirection(aimRotation);
 
             if (Physics.Raycast(origin, pelletDirection, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
             {
-                int hitLayerBit = 1 << hit.collider.gameObject.layer;
-
-                if ((targetLayers.value & hitLayerBit) != 0)
+                IDamagable damageable = FindShotTarget(hit.collider, targetLayers);
+                if (damageable != null)
                 {
-                    Transform root = hit.collider.transform;
-
-                    if (root.TryGetComponent(out IDamagable damageable))
-                    {
-                        
-                        if (!hitResults.TryGetValue(damageable, out HitData data))
-                        {
-                            data = new HitData
-                            {
-                                damageable = damageable,
-                                pelletHits = 0,
-                                totalDamage = 0,
-                                lastHitPoint = hit.point
-                            };
-                        }
-                        
-                        data.pelletHits++;
-                        data.totalDamage += damage;
-                        data.lastHitPoint = hit.point;
-
-                        hitResults[damageable] = data;
-                    }
+                    damageByTarget.TryGetValue(damageable, out int accumulatedDamage);
+                    damageByTarget[damageable] = accumulatedDamage + damage;
 
                     if (drawDebug)
                         Debug.DrawLine(origin, hit.point, Color.green, debugDrawTime);
@@ -104,36 +85,17 @@ public class ShotgunTest : RangedWeapon
             }
         }
 
-        foreach (KeyValuePair<IDamagable, HitData> kvp in hitResults)
-        {
-            HitData data = kvp.Value;
-            data.damageable.TakeDamage(data.totalDamage);
-        }
+        foreach (var hit in damageByTarget)
+            hit.Key.TakeDamage(hit.Value);
     }
     
-    private Vector3 GetSpreadDirection(Transform originTransform, float maxSpreadAngle)
+    private Vector3 GetSpreadDirection(Quaternion aimRotation)
     {
-        Vector3 circle = Random.insideUnitCircle * maxSpreadAngle;
-        Quaternion spreadRotation = Quaternion.Euler(circle.x, circle.y, circle.z);
-        return (originTransform.rotation * spreadRotation * Vector3.forward).normalized;
-    }
-    
-    private Vector3 GetSpreadDirection(Transform originTransform, float spreadX, float spreadY, float spreadZ)
-    {
-        float yaw = Random.Range(-spreadX, spreadX);  
-        float pitch = Random.Range(-spreadY, spreadY); 
-        float roll = Random.Range(-spreadZ, spreadZ);
+        float yaw = Random.Range(-spreadAngle.x, spreadAngle.x);
+        float pitch = Random.Range(-spreadAngle.y, spreadAngle.y);
+        float roll = Random.Range(-spreadAngle.z, spreadAngle.z);
 
         Quaternion rotation = Quaternion.Euler(pitch, yaw, roll);
-        return (originTransform.rotation * rotation * Vector3.forward).normalized;
+        return aimRotation * rotation * Vector3.forward;
     }
-    private struct HitData
-    {
-        public IDamagable damageable;
-        public int pelletHits;
-        public int totalDamage;
-        public Vector3 lastHitPoint;
-    }
-    
-    
 }

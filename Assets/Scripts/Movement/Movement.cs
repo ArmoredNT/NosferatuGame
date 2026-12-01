@@ -224,42 +224,31 @@ public class Movement : MonoBehaviour
         _controller.Move((horizontalVelocity + verticalMove) * Time.deltaTime);
     }
 
+    public bool TryGetAimPoint(out Vector3 aimPoint)
+    {
+        aimPoint = default;
+        if (!rotateTowardMouse || targetCamera == null || Mouse.current == null)
+            return false;
+
+        Ray ray = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, aimLayer, QueryTriggerInteraction.Ignore))
+        {
+            aimPoint = hit.point;
+            return true;
+        }
+
+        var plane = new Plane(Vector3.up, transform.position);
+        if (!plane.Raycast(ray, out float distance))
+            return false;
+
+        aimPoint = ray.GetPoint(distance);
+        return true;
+    }
+
     private void RotateCharacter()
     {
-        if (!rotateTowardMouse || targetCamera == null || Mouse.current == null)
+        if (!TryGetAimPoint(out Vector3 mouseWorldPosition))
             return;
-
-        Ray ray = targetCamera.ScreenPointToRay(
-            Mouse.current.position.ReadValue()
-        );
-
-        Plane plane = new Plane(
-            Vector3.up,
-            transform.position
-        );
-
-        Ray ray2 = targetCamera.ScreenPointToRay(
-            Mouse.current.position.ReadValue()
-        );
-
-        Vector3 mouseWorldPosition;
-
-        if (Physics.Raycast(
-            ray2,
-            out RaycastHit hit,
-            Mathf.Infinity,
-            aimLayer))
-        {
-            mouseWorldPosition = hit.point;
-        }
-        else if (plane.Raycast(ray, out float distance))
-        {
-            mouseWorldPosition = ray.GetPoint(distance);
-        }
-        else
-        {
-            return;
-        }
 
         Vector3 lookDirection =
             mouseWorldPosition - transform.position;

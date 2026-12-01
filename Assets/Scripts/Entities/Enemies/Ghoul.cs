@@ -5,6 +5,12 @@ using UnityEngine.AI;
 
 public class Ghoul : EnemyBaseV2
 {
+    private static readonly int Slam = Animator.StringToHash("Slam");
+    private static readonly int LungeAnimation = Animator.StringToHash("Lunge");
+    private static readonly int Death = Animator.StringToHash("Base Layer.Death");
+    private const float DeathBlendDuration = 0.08f;
+    private const float DeathPlaybackSpeed = 1.5f;
+
     private enum State
     {
         Chasing,
@@ -19,6 +25,7 @@ public class Ghoul : EnemyBaseV2
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2.5f;
+    [SerializeField] private LayerMask groundLayers = 1;
 
     [Header("Regeneration")]
     [SerializeField, Min(0f)] private float healthRegenPerSecond = 1f;
@@ -64,11 +71,23 @@ public class Ghoul : EnemyBaseV2
     private float nextMovementUpdate;
     private readonly Collider[] neighbourHits = new Collider[128];
     private readonly HashSet<Ghoul> neighbours = new();
+    private Transform model;
+    private BoxCollider hitbox;
+    private Vector3 authoredModelPosition;
+    private Vector3 authoredHitboxCenter;
 
     protected override void Start()
     {
         base.Start();
         nextMovementUpdate = Time.time + Random.Range(0f, 0.15f);
+        if (enemyAnimator != null && enemyAnimator.transform != transform)
+        {
+            model = enemyAnimator.transform;
+            authoredModelPosition = model.localPosition;
+            hitbox = GetComponent<BoxCollider>();
+            if (hitbox != null)
+                authoredHitboxCenter = hitbox.center;
+        }
     }
 
     private float LightSpeedMultiplier => isLit ? 0.5f : 1f;
@@ -121,6 +140,29 @@ public class Ghoul : EnemyBaseV2
             currentHealth = Mathf.Min(maxHealth, currentHealth + recoveredHealth);
             regenerationProgress -= recoveredHealth;
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (enemyAnimator == null || hasDied)
+            return;
+
+        UpdateLocomotionAnimation();
+        if (model == null || !agent.isOnNavMesh)
+            return;
+
+        float navigationHeight = transform.position.y - agent.baseOffset * transform.lossyScale.y;
+        Vector3 probe = new Vector3(transform.position.x, navigationHeight + 0.65f, transform.position.z);
+        if (!Physics.Raycast(probe, Vector3.down, out RaycastHit floor, 2f, groundLayers, QueryTriggerInteraction.Ignore)
+            || floor.normal.y < 0.45f)
+            return;
+
+        // Keep the animated model and its hitbox on the physical floor while the agent follows the NavMesh.
+        float modelHeight = model.parent.TransformPoint(authoredModelPosition).y;
+        Vector3 correction = Vector3.up * (floor.point.y - modelHeight + 0.01f);
+        model.localPosition = authoredModelPosition + model.parent.InverseTransformVector(correction);
+        if (hitbox != null)
+            hitbox.center = authoredHitboxCenter + transform.InverseTransformVector(correction);
     }
     
     private void UpdateChase()
@@ -226,7 +268,8 @@ public class Ghoul : EnemyBaseV2
 
         FaceTarget();
 
-        // Animator.SetTrigger("Attack");
+        if (enemyAnimator != null)
+            enemyAnimator.SetTrigger(Slam);
 
         DealDamage();
 
@@ -278,7 +321,8 @@ public class Ghoul : EnemyBaseV2
 
         direction.y = 0;
 
-        // Animator.SetTrigger("Lunge");
+        if (enemyAnimator != null)
+            enemyAnimator.SetTrigger(LungeAnimation);
 
         float timer = 0f;
         bool hitPlayer = false;
@@ -326,8 +370,6 @@ public class Ghoul : EnemyBaseV2
     private IEnumerator Stumble()
     {
         state = State.Stumbling;
-
-        // Animator.SetTrigger("Stumble");
 
         yield return new WaitForSeconds(stumbleDuration);
 
@@ -421,14 +463,26 @@ public class Ghoul : EnemyBaseV2
         if (hasDied)
             return;
         hasDied = true;
+        StopAllCoroutines();
+        DisableDeathInteractions();
         if (WaveManager.Instance != null)
             WaveManager.Instance.EnemyDied(this);
-        //DropLoot();
-        //StatsManager.Instance.enemiesKilled += 1;
-        //state = EnemyState.Dead;
-        //agent.isStopped = true;
-       // EnemySlotManager.Instance.ReleaseSlot(this);
-        //EnemyPool.Instance.Release(this);
-        Destroy(gameObject);
+
+        AnimationClip clip = FindDeathClip(Death, "Death");
+        const float dissolveDuration = 0.65f;
+        if (clip == null)
+        {
+            PlayDeathVisuals(0f, dissolveDuration);
+            Destroy(gameObject, dissolveDuration);
+            return;
+        }
+
+        enemyAnimator.ResetTrigger(Slam);
+        enemyAnimator.ResetTrigger(LungeAnimation);
+        enemyAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        enemyAnimator.CrossFadeInFixedTime(Death, DeathBlendDuration, 0, 0f);
+        float deathDuration = clip.length / DeathPlaybackSpeed + DeathBlendDuration;
+        PlayDeathVisuals(Mathf.Max(0f, deathDuration - dissolveDuration), dissolveDuration);
+        Destroy(gameObject, deathDuration);
     }
 }

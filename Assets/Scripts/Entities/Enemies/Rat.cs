@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -18,6 +19,7 @@ public class Rat : EnemyBaseV2
 
     private static readonly HashSet<Rat> swarm = new();
     private float nextRepathTime;
+    private bool deathMistReleased;
 
     private void OnEnable()
     {
@@ -103,6 +105,12 @@ public class Rat : EnemyBaseV2
             agent.SetDestination(target.position);
     }
 
+    private void LateUpdate()
+    {
+        if (enemyAnimator != null && !hasDied)
+            UpdateLocomotionAnimation();
+    }
+
     protected override void DealDamage()
     {
         base.DealDamage();
@@ -129,14 +137,68 @@ public class Rat : EnemyBaseV2
 
         hasDied = true;
         swarm.Remove(this);
-        if (agent.isOnNavMesh)
-            agent.isStopped = true;
-        if (!isLit && poisonMistPrefab != null)
-            Instantiate(poisonMistPrefab, transform.position, Quaternion.identity);
+        DisableDeathInteractions();
+        bool explodes = !isLit;
         if (StatsManager.Instance != null)
             StatsManager.Instance.enemiesKilled++;
         if (WaveManager.Instance != null)
             WaveManager.Instance.EnemyDied(this);
+        if (!explodes)
+        {
+            FadeOutAfterDeath();
+            return;
+        }
+
+        string explosion = Random.value < 0.5f ? "Explode" : "Explode2";
+        int state = Animator.StringToHash("Base Layer." + explosion);
+        AnimationClip clip = FindDeathClip(state, "Armature|" + explosion);
+        if (clip == null)
+        {
+            ReleaseDeathMist();
+            FadeOutAfterDeath();
+            return;
+        }
+
+        enemyAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        enemyAnimator.gameObject.AddComponent<RatDeathEffects>().Initialize(this);
+        enemyAnimator.Play(state, 0, 0f);
+        float burstTime = clip.length;
+        foreach (var animationEvent in clip.events)
+        {
+            if (animationEvent.functionName == nameof(RatDeathEffects.ReleaseDeathMist))
+            {
+                burstTime = animationEvent.time;
+                break;
+            }
+        }
+
+        const float dissolveDuration = 0.3f;
+        PlayDeathVisuals(Mathf.Max(0f, burstTime - dissolveDuration), dissolveDuration);
+        StartCoroutine(FinishExplosion(clip.length));
+    }
+
+    private void FadeOutAfterDeath()
+    {
+        const float dissolveDuration = 0.35f;
+        PlayDeathVisuals(0f, dissolveDuration);
+        Destroy(gameObject, dissolveDuration);
+    }
+
+    internal void ReleaseDeathMist()
+    {
+        if (deathMistReleased || poisonMistPrefab == null)
+            return;
+
+        deathMistReleased = true;
+        Instantiate(poisonMistPrefab, transform.position, Quaternion.identity);
+    }
+
+    private IEnumerator FinishExplosion(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        // Give the Animator its final update before falling back to a mist release.
+        yield return null;
+        ReleaseDeathMist();
         Destroy(gameObject);
     }
 }

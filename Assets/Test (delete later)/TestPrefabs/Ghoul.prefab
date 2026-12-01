@@ -114,8 +114,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.76, z: 1.05}
+  m_Center: {x: 0, y: 0.62, z: 0.13}
 --- !u!195 &6778815055221979950
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -135,7 +135,7 @@ NavMeshAgent:
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 1
-  m_BaseOffset: 0.5
+  m_BaseOffset: 0.264
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!54 &8509830688143142214
@@ -297,6 +297,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: b3130e21b3d4647428354c78f88e04ec, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 0b6fa25d3ce734740a86fc72651ceb23, type: 2}
     - target: {fileID: 6657560127643677590, guid: b3130e21b3d4647428354c78f88e04ec, type: 3}
       propertyPath: m_Layer
       value: 7

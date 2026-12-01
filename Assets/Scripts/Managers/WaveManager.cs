@@ -36,6 +36,7 @@ public class WaveManager : Singleton<WaveManager>
     [Header("Wave Settings")]
     [SerializeField] private List<Wave> waves = new();
     [SerializeField] private float timeBetweenWaves = 5f;
+    [SerializeField] private bool showActCardAfterFirstWave = true;
     [SerializeField] private GameObject target = null;
 
     private int currentWaveIndex = -1;
@@ -45,6 +46,7 @@ public class WaveManager : Singleton<WaveManager>
     private bool isSpawning;
     private bool waveActive;
     private bool allWavesCleared;
+    private bool betweenWaves;
     private readonly HashSet<EnemyBaseV2> waveEnemies = new();
 
     public int EnemiesAlive => enemiesAlive;
@@ -62,7 +64,7 @@ public class WaveManager : Singleton<WaveManager>
 
     public void StartNextWave()
     {
-        if (waveActive || allWavesCleared || currentWaveIndex + 1 >= waves.Count)
+        if (waveActive || betweenWaves || allWavesCleared || currentWaveIndex + 1 >= waves.Count)
             return;
 
         currentWaveIndex++;
@@ -222,7 +224,13 @@ public class WaveManager : Singleton<WaveManager>
 
     private IEnumerator NextWaveDelay()
     {
-        yield return new WaitForSeconds(timeBetweenWaves);
+        betweenWaves = true;
+        if (currentWaveIndex == 0 && showActCardAfterFirstWave && UIManager.Instance != null)
+            yield return UIManager.Instance.ShowNextAct();
+        else
+            yield return new WaitForSeconds(timeBetweenWaves);
+
+        betweenWaves = false;
         StartNextWave();
     }
 }

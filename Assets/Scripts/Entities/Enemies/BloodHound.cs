@@ -4,6 +4,9 @@ using UnityEngine.AI;
 
 public class Bloodhound : EnemyBaseV2
 {
+    private static readonly int Turn = Animator.StringToHash("Turn");
+    private static readonly int Pounce = Animator.StringToHash("Pounce");
+
     private enum State
     {
         Circling,
@@ -60,11 +63,14 @@ public class Bloodhound : EnemyBaseV2
         if (hasDied)
             return;
         hasDied = true;
+        DisableDeathInteractions();
         if (WaveManager.Instance != null)
             WaveManager.Instance.EnemyDied(this);
         if (pack != null)
             pack.Unregister(this);
-        Destroy(gameObject);
+        const float dissolveDuration = 0.55f;
+        PlayDeathVisuals(0f, dissolveDuration);
+        Destroy(gameObject, dissolveDuration);
         //DropLoot();
         //StatsManager.Instance.enemiesKilled += 1;
         //state = EnemyState.Dead;
@@ -132,6 +138,16 @@ public class Bloodhound : EnemyBaseV2
         FaceTarget();
     }
 
+    private void LateUpdate()
+    {
+        if (enemyAnimator == null || hasDied)
+            return;
+
+        Vector3 velocity = UpdateLocomotionAnimation();
+        float turn = transform.InverseTransformDirection(velocity.normalized).x;
+        enemyAnimator.SetFloat(Turn, turn, 0.1f, Time.deltaTime);
+    }
+
     public void BeginAttackRun()
     {
         if (state == State.AttackRun)
@@ -160,7 +176,8 @@ public class Bloodhound : EnemyBaseV2
             agent.isStopped = true;
             FaceTarget();
             
-            // Animator.SetTrigger("Bite");
+            if (enemyAnimator != null)
+                enemyAnimator.SetTrigger(Pounce);
 
             DealDamage();
 

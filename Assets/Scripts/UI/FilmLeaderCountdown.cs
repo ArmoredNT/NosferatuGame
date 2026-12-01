@@ -32,18 +32,7 @@ public sealed class FilmLeaderCountdown : MonoBehaviour
 
     private IEnumerator CountDown()
     {
-        overlay = new GameObject("Film leader", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-        Canvas canvas = overlay.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.overrideSorting = true;
-        canvas.sortingOrder = short.MaxValue;
-        CanvasScaler scaler = overlay.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(800f, 600f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-
-        if (EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(null);
+        overlay = CreateOverlay("Film leader");
 
         Image background = AddGraphic<Image>("Background", overlay.transform, Vector2.zero);
         background.rectTransform.anchorMin = Vector2.zero;
@@ -97,30 +86,11 @@ public sealed class FilmLeaderCountdown : MonoBehaviour
         if (titleCards.Length > 0)
         {
             leader.gameObject.SetActive(false);
-            background.color = new Color32(27, 23, 19, 255);
-
-            Image frame = AddGraphic<Image>("Title card frame", overlay.transform, new Vector2(680f, 400f));
-            frame.color = new Color32(174, 154, 118, 255);
-            Image panel = AddGraphic<Image>("Title card panel", frame.transform, new Vector2(674f, 394f));
-            panel.color = background.color;
-
-            Text title = AddGraphic<Text>("Title card", panel.transform, new Vector2(580f, 300f));
-            title.font = number.font;
-            title.fontStyle = FontStyle.Bold;
-            title.alignment = TextAnchor.MiddleCenter;
-            title.color = new Color32(235, 219, 187, 255);
-            title.resizeTextForBestFit = true;
-            title.resizeTextMinSize = 16;
-            title.resizeTextMaxSize = 76;
-            title.fontSize = title.resizeTextMaxSize;
-            curtain.transform.SetAsLastSibling();
+            Text title = CreateTitleCard(background, curtain);
 
             foreach (TitleCard card in titleCards)
             {
-                title.text = card.text;
-                yield return FilmSceneFade.Fade(curtain, 0f, fadeDuration);
-                yield return new WaitForSecondsRealtime(card.duration);
-                yield return FilmSceneFade.Fade(curtain, 1f, fadeDuration);
+                yield return PresentTitle(title, curtain, card.text, card.duration, fadeDuration);
             }
         }
 
@@ -144,6 +114,75 @@ public sealed class FilmLeaderCountdown : MonoBehaviour
         yield return FilmSceneFade.Fade(curtain, 0f, fadeDuration);
         Destroy(overlay);
         overlay = null;
+    }
+
+    public static IEnumerator PlayActCard(int act, float duration, float fadeDuration)
+    {
+        GameObject root = CreateOverlay("Act card");
+        Image background = AddGraphic<Image>("Background", root.transform, Vector2.zero);
+        background.rectTransform.anchorMin = Vector2.zero;
+        background.rectTransform.anchorMax = Vector2.one;
+        background.gameObject.SetActive(false);
+
+        Image curtain = AddGraphic<Image>("Fade", root.transform, Vector2.zero);
+        curtain.rectTransform.anchorMin = Vector2.zero;
+        curtain.rectTransform.anchorMax = Vector2.one;
+        curtain.color = Color.clear;
+        yield return FilmSceneFade.Fade(curtain, 1f, fadeDuration);
+
+        background.gameObject.SetActive(true);
+        Text title = CreateTitleCard(background, curtain);
+        yield return PresentTitle(title, curtain, $"Act {act}", duration, fadeDuration);
+
+        background.gameObject.SetActive(false);
+        yield return FilmSceneFade.Fade(curtain, 0f, fadeDuration);
+        Destroy(root);
+    }
+
+    private static GameObject CreateOverlay(string label)
+    {
+        GameObject root = new GameObject(label, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        Canvas canvas = root.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = short.MaxValue;
+        CanvasScaler scaler = root.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(800f, 600f);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+        return root;
+    }
+
+    private static Text CreateTitleCard(Image background, Image curtain)
+    {
+        background.color = new Color32(27, 23, 19, 255);
+        Image frame = AddGraphic<Image>("Title card frame", background.transform, new Vector2(680f, 400f));
+        frame.color = new Color32(174, 154, 118, 255);
+        Image panel = AddGraphic<Image>("Title card panel", frame.transform, new Vector2(674f, 394f));
+        panel.color = background.color;
+
+        Text title = AddGraphic<Text>("Title card", panel.transform, new Vector2(580f, 300f));
+        title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        title.fontStyle = FontStyle.Bold;
+        title.alignment = TextAnchor.MiddleCenter;
+        title.color = new Color32(235, 219, 187, 255);
+        title.resizeTextForBestFit = true;
+        title.resizeTextMinSize = 16;
+        title.resizeTextMaxSize = 76;
+        title.fontSize = title.resizeTextMaxSize;
+        curtain.transform.SetAsLastSibling();
+        return title;
+    }
+
+    private static IEnumerator PresentTitle(Text title, Image curtain, string text, float duration, float fadeDuration)
+    {
+        title.text = text;
+        yield return FilmSceneFade.Fade(curtain, 0f, fadeDuration);
+        yield return new WaitForSecondsRealtime(duration);
+        yield return FilmSceneFade.Fade(curtain, 1f, fadeDuration);
     }
 
     private static T AddGraphic<T>(string label, Transform parent, Vector2 size) where T : Graphic

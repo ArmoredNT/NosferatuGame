@@ -48,69 +48,40 @@ public class Rifle : RangedWeapon
     {
         CameraFollow.Instance.Shake(0.08f, 6f);
 
-        Transform shotTransform = firePoint != null ? firePoint : transform;
-        Vector3 origin = shotTransform.position;
-        Vector3 direction = LookPoint.forward;
-
+        Vector3 origin = transform.position;
+        Vector3 direction = GetShotDirection(origin, firePoint);
         LayerMask hitMask = obstacleLayers | targetLayers;
+        float travelDistance = range;
 
-        RaycastHit[] hits = Physics.SphereCastAll(
-            origin,
-            bulletRadius,
-            direction,
-            range,
-            hitMask,
-            QueryTriggerInteraction.Ignore
-        );
-
-        Vector3 endPoint = origin + direction * range;
-
-        if (hits.Length == 0)
+        foreach (RaycastHit hit in Physics.RaycastAll(origin, direction, range, obstacleLayers, QueryTriggerInteraction.Ignore))
         {
-            if (drawDebug)
-                Debug.DrawLine(origin, endPoint, Color.yellow, debugDrawTime);
-
-            return;
+            if (FindShotTarget(hit.collider, targetLayers) == null)
+                travelDistance = Mathf.Min(travelDistance, hit.distance);
         }
 
+        // The hit radius helps catch enemies. Walls and terrain block the bullet centerline.
+        RaycastHit[] hits = bulletRadius > 0f
+            ? Physics.SphereCastAll(origin, bulletRadius, direction, travelDistance, hitMask, QueryTriggerInteraction.Ignore)
+            : Physics.RaycastAll(origin, direction, travelDistance, hitMask, QueryTriggerInteraction.Ignore);
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-
-        HashSet<IDamagable> damagedTargets = new HashSet<IDamagable>();
+        var damagedTargets = new HashSet<IDamagable>();
 
         foreach (RaycastHit hit in hits)
         {
-            int hitLayerBit = 1 << hit.collider.gameObject.layer;
-
-            if ((targetLayers.value & hitLayerBit) != 0)
-            {
-                if (hit.collider.TryGetComponent(out IDamagable damageable))
-                {
-                    if (damagedTargets.Add(damageable))
-                    {
-                        damageable.TakeDamage(damage);
-                    }
-                }
-
-                if (drawDebug)
-                    Debug.DrawLine(origin, hit.point, Color.green, debugDrawTime);
-
+            if (travelDistance < range && hit.distance > 0f &&
+                Vector3.Dot(hit.point - origin, direction) > travelDistance)
                 continue;
-            }
 
-            if ((obstacleLayers.value & hitLayerBit) != 0)
-            {
-                endPoint = hit.point;
+            IDamagable damageable = FindShotTarget(hit.collider, targetLayers);
+            if (damageable == null || !damagedTargets.Add(damageable))
+                continue;
 
-                if (drawDebug)
-                    Debug.DrawLine(origin, endPoint, Color.red, debugDrawTime);
-
-                break;
-            }
+            damageable.TakeDamage(damage);
+            if (drawDebug)
+                Debug.DrawLine(origin, hit.distance > 0f ? hit.point : origin, Color.green, debugDrawTime);
         }
 
-        if (drawDebug && endPoint == origin + direction * range)
-        {
-            Debug.DrawLine(origin, endPoint, Color.yellow, debugDrawTime);
-        }
+        if (drawDebug && damagedTargets.Count == 0)
+            Debug.DrawLine(origin, origin + direction * travelDistance, travelDistance < range ? Color.red : Color.yellow, debugDrawTime);
     }
 }
