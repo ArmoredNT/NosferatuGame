@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{0746d4cf-ca8f-4f9c-b0c8-34bb83b7d2a0}">
+		<property name="assetPath">
+			<value>Ambiance/Crow1.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.52244897959183678</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{feba21ab-434d-4080-a9f6-9d7511847da3}">
+		<property name="assetPath">
+			<value>SFX/Enamy Death/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{dcd4ca6f-5717-49ed-89d2-11121dae4636}</destination>
+		</relationship>
+	</object>
+</objects>
